@@ -19,11 +19,11 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Validate HTML
-        run: npx --yes html-validate website/*.html
+        run: npx --yes html-validate website/*.html website/en/*.html
 
       - name: Check internal anchor links resolve
         run: |
-          for f in website/*.html; do
+          for f in website/*.html website/en/*.html; do
             for anchor in $(grep -oE 'href="#[a-zA-Z0-9_-]+"' "$f" | sed -E 's/href="#(.*)"/\1/'); do
               if ! grep -qE "id=\"$anchor\"" "$f"; then
                 echo "Broken anchor #$anchor in $f"

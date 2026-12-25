@@ -42,8 +42,8 @@ eas --version   # powinno pokazać 16.25.x lub wyżej
 ## 2. Klonowanie i instalacja zależności
 
 ```bash
-git clone https://github.com/konradxmalinowski/StudiujWLodzi.git
-cd StudiujWLodzi
+git clone https://github.com/konradxmalinowski/StudyLodz.git
+cd StudyLodz
 npm install
 ```
 
@@ -406,8 +406,8 @@ Utwórz aplikację ręcznie w App Store Connect zanim uruchomisz submit (patrz s
 ```bash
 # Instalacja
 npm install -g eas-cli
-git clone https://github.com/konradxmalinowski/StudiujWLodzi.git
-cd StudiujWLodzi && npm install
+git clone https://github.com/konradxmalinowski/StudyLodz.git
+cd StudyLodz && npm install
 
 # Logowanie
 eas login

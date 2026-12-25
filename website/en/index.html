@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f2ec">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>StudiujWŁodzi: living costs, universities and discounts in Łódź</title>
+  <meta name="description" content="An app for people choosing to study in Łódź, Poland. A living cost calculator, six universities with their courses, scholarships and discounts. No account.">
+  <link rel="canonical" href="https://konradxmalinowski.github.io/StudyLodz/en/">
+  <link rel="alternate" hreflang="pl" href="https://konradxmalinowski.github.io/StudyLodz/">
+  <link rel="alternate" hreflang="en" href="https://konradxmalinowski.github.io/StudyLodz/en/">
+  <meta property="og:title" content="StudiujWŁodzi: living costs, universities and discounts in Łódź">
+  <meta property="og:description" content="An app for people choosing to study in Łódź, Poland. A living cost calculator, six universities with their courses, scholarships and discounts. No account.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://konradxmalinowski.github.io/StudyLodz/en/">
+  <meta property="og:image" content="https://konradxmalinowski.github.io/StudyLodz/assets/hero.jpg">
+  <link rel="icon" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../site.css">
+  <script src="../costs.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top"><div class="wrap">
+    <a class="name" href="./"><img src="../assets/icon.png" width="28" height="28" alt="">StudiujWŁodzi</a>
+    <nav aria-label="Main">
+      <a href="#universities">Universities</a>
+      <a href="#screens">Screens</a>
+      <a href="#run">Run it</a>
+      <a href="../" hreflang="pl" lang="pl">Polski</a>
+    </nav>
+  </div></header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <div>
+        <h1>What does a month of studying in Łódź cost?</h1>
+        <p>StudiujWŁodzi (“Study in Łódź”) is a phone app for people who are choosing a university in Łódź or have just moved there. It has a cost calculator, a university guide, a campus map, scholarships and discounts. The app is in Polish.</p>
+        <p>I built it in November 2025 at a University of Łódź hackathon about studying in the city. It was one of three finalists out of 13 teams.</p>
+        <p class="actions">
+          <a class="button" href="#run">Run it yourself</a>
+          <a href="https://github.com/konradxmalinowski/StudyLodz">Code on GitHub</a>
+        </p>
+      </div>
+      <figure class="costs" id="costs" data-currency="PLN">
+        <div class="sheet">
+          <ul>
+            <li class="rent" data-min="400" data-max="3500" data-step="50" data-value="800"><span>Housing</span><b>800 PLN</b><small>Student hall, shared flat or studio</small></li>
+            <li class="food" data-min="400" data-max="1200" data-step="50" data-value="600"><span>Food</span><b>600 PLN</b><small>Eating out and at home</small></li>
+            <li class="transport" data-min="0" data-max="150" data-step="2" data-value="48"><span>Transport</span><b>48 PLN</b><small>Monthly student pass or single tickets</small></li>
+            <li class="fun" data-min="100" data-max="800" data-step="20" data-value="300"><span>Going out and the rest</span><b>300 PLN</b><small>Cinema, parties, gym</small></li>
+          </ul>
+          <p class="total"><span>Total per month</span> <b>1748 PLN</b></p>
+          <svg class="share" viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true"><rect class="rent" x="0.00" width="45.77" height="1"/><rect class="food" x="45.77" width="34.32" height="1"/><rect class="transport" x="80.09" width="2.75" height="1"/><rect class="fun" x="82.84" width="17.16" height="1"/></svg>
+          <button type="button" hidden>Back to the starting amounts</button>
+        </div>
+        <figcaption class="muted">This is the app's calculator with the same ranges. The amounts are estimates, so check current prices before you move.</figcaption>
+      </figure>
+    </section>
+
+    <section id="universities" class="split" aria-labelledby="universities-title">
+      <div>
+        <h2 id="universities-title">Six universities and courses to start from</h2>
+        <p>In the app you can filter the universities and search them by name, and each course has a short description. Course names are in Polish here, as they are in the app.</p>
+        <p>This is a selection. The University of Technology runs about 30 courses and the University of Łódź more than 90. The full lists are on their own sites.</p>
+      </div>
+      <div>
+        <details>
+          <summary>Lodz University of Technology<span>16 courses</span></summary>
+          <ul class="fields" lang="pl"><li>Informatyka</li><li>Automatyka i Robotyka</li><li>Budownictwo</li><li>Elektrotechnika</li><li>Inżynieria Materiałowa</li><li>Transport</li><li>Architektura</li><li>Mechatronika</li><li>Energetyka</li><li>Inżynieria Biomedyczna</li><li>Technologia Chemiczna</li><li>Biotechnologia Techniczna</li><li>Inżynieria Środowiska</li><li>Zarządzanie i Inżynieria Produkcji</li><li>Fizyka Techniczna</li><li>Matematyka</li></ul>
+        </details>
+        <details>
+          <summary>University of Łódź<span>18 courses</span></summary>
+          <ul class="fields" lang="pl"><li>Prawo</li><li>Ekonomia</li><li>Psychologia</li><li>Filologia Angielska</li><li>Zarządzanie</li><li>Informatyka</li><li>Finanse i Rachunkowość</li><li>Dziennikarstwo i Komunikacja Społeczna</li><li>Socjologia</li><li>Biotechnologia</li><li>Stosunki Międzynarodowe</li><li>Historia</li><li>Filozofia</li><li>Matematyka</li><li>Pedagogika</li><li>Turystyka i Rekreacja</li><li>Chemia</li><li>Biologia</li></ul>
+        </details>
+        <details>
+          <summary>Medical University<span>11 courses</span></summary>
+          <ul class="fields" lang="pl"><li>Kierunek Lekarski</li><li>Farmacja</li><li>Kosmetologia</li><li>Pielęgniarstwo</li><li>Dietetyka</li><li>Fizjoterapia</li><li>Analityka Medyczna</li><li>Zdrowie Publiczne</li><li>Położnictwo</li><li>Ratownictwo Medyczne</li><li>Elektroradiologia</li></ul>
+        </details>
+        <details>
+          <summary>Academy of Fine Arts<span>9 courses</span></summary>
+          <ul class="fields" lang="pl"><li>Wzornictwo</li><li>Architektura Wnętrz</li><li>Animacja</li><li>Fotografia i multimedia</li><li>Projektowanie graficzne</li><li>Malarstwo</li><li>Rzeźba i Działania Przestrzenne</li><li>Tkanina i Ubiór</li><li>Konserwacja i Restauracja Dzieł Sztuki</li></ul>
+        </details>
+        <details>
+          <summary>Academy of Music<span>8 courses</span></summary>
+          <ul class="fields" lang="pl"><li>Instrumentalistyka</li><li>Wokalistyka</li><li>Jazz i Muzyka Estradowa</li><li>Kompozycja i Teoria Muzyki</li><li>Dyrygentura</li><li>Muzyka w Mediach i Produkcja Muzyczna</li><li>Edukacja Artystyczna w Zakresie Sztuki Muzycznej</li><li>Sztuki Sceniczne</li></ul>
+        </details>
+        <details>
+          <summary>Łódź Film School<span>7 courses</span></summary>
+          <ul class="fields" lang="pl"><li>Reżyseria Filmowa i Telewizyjna</li><li>Sztuka Operatorska</li><li>Film Animowany i Efekty Specjalne</li><li>Organizacja Produkcji Filmowej i Telewizyjnej</li><li>Aktorstwo</li><li>Montaż</li><li>Realizacja Dźwięku</li></ul>
+        </details>
+      </div>
+    </section>
+
+    <section id="screens" aria-labelledby="screens-title">
+      <h2 id="screens-title">What the app looks like</h2>
+      <p class="muted">The screenshots come from the browser version at phone size.</p>
+      <div class="screens">
+        <figure>
+          <img src="../assets/przewodnik.jpg" width="590" height="1279" loading="lazy" alt="The guide screen: a search field, filters for public and art schools, and a card for Lodz University of Technology">
+          <figcaption>The university guide. A card opens its list of courses.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/miasto.jpg" width="590" height="1279" loading="lazy" alt="The city screen: photos of buildings and the start of a description of Łódź">
+          <figcaption>The city: photos, student life, four areas to live in and the campus map.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/znizki.jpg" width="590" height="1279" loading="lazy" alt="The discounts screen: a list of partners with the discount and address, starting with the city transport company">
+          <figcaption>Discounts from 17 partners, from city transport to theatres. The list narrows to one of six categories.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="grants-title">
+      <h2 id="grants-title">Scholarships worth asking about</h2>
+      <ul class="grants">
+        <li><h3>Rector's scholarship</h3><p>High grades, or achievements in science, art or sport</p><p><b>PLN 600-1200 a month</b></p></li>
+        <li><h3>Social grant</h3><p>Low income, counted per family member</p><p><b>PLN 400-1200 a month</b></p></li>
+        <li><h3>Disability grant</h3><p>A certified disability</p><p><b>PLN 200-500 a month</b></p></li>
+        <li><h3>Minister's scholarship</h3><p>Outstanding achievements</p><p><b>about PLN 4000, paid once</b></p></li>
+      </ul>
+      <p>The amounts are for 2024/2025. Each university sets them again every year, so its own rules decide.</p>
+    </section>
+
+    <section aria-labelledby="broke-title">
+      <h2 id="broke-title">What broke</h2>
+      <ul class="broke">
+        <li>
+          <h3>The map lost its tiles</h3>
+          <p class="rem">OpenStreetMap servers block requests from maps embedded in mobile apps.</p>
+          <p class="add">The tiles now come from CARTO. The map data is still from OpenStreetMap.</p>
+        </li>
+        <li>
+          <h3>The map took over scrolling</h3>
+          <p class="rem">An interactive map in the middle of a long screen caught the finger.</p>
+          <p class="add">The screen shows a still preview, and a button opens the map full screen.</p>
+        </li>
+        <li>
+          <h3>The photos were too heavy</h3>
+          <p class="rem">With the city photos saved as PNG, images took about 18&nbsp;MB of the app.</p>
+          <p class="add">With JPEG it is about 3.7&nbsp;MB.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="run" class="split run" aria-labelledby="run-title">
+      <div>
+        <h2 id="run-title">Run it yourself</h2>
+        <p>There is no package to download, so the app runs from its code. A browser is the quickest way. You need Node.js 20 or newer.</p>
+        <div class="command">
+          <pre translate="no"><code id="command">git clone https://github.com/konradxmalinowski/StudyLodz.git
+cd StudyLodz
+npm install
+npm run web</code></pre>
+          <button type="button" data-copy="command" data-done="Copied" data-failed="Selected, press Ctrl+C" aria-live="polite" hidden>Copy the commands</button>
+        </div>
+        <p>The campus map only works on a phone or in an emulator. Plain Expo Go is not enough, you need a development build. The steps are <a href="https://github.com/konradxmalinowski/StudyLodz/blob/main/docs/BUILD.md">in the build guide</a>.</p>
+      </div>
+      <div>
+        <h3>What works offline</h3>
+        <p>Everything except the map and the links. Universities, discounts and scholarships are stored in the app, so new data needs a new version.</p>
+        <h3>Where the data comes from</h3>
+        <p>I collected it by hand. The <a href="https://github.com/konradxmalinowski/StudyLodz/blob/main/docs/DATA_SOURCES.md">list of sources</a> also says what is incomplete and when to refresh it.</p>
+        <h3>What the app remembers</h3>
+        <p>Your choice of light or dark mode, on the device only. There is no account and no analytics. The <a href="privacy.html">privacy policy</a> has the details.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap muted">
+    <span>Made by <a href="https://konrad.malinowski.ct8.pl/">Konrad Malinowski</a></span>
+    <span><a href="privacy.html">Privacy policy</a>, <a href="https://github.com/konradxmalinowski/StudyLodz/blob/main/LICENSE">MIT licence</a></span>
+  </div></footer>
+</body>
+</html>

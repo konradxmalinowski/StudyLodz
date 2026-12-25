@@ -1,111 +1,60 @@
 <!doctype html>
 <html lang="pl">
 <head>
-  <meta charset="utf-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'self'" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Polityka prywatności — StudiujWŁodzi</title>
-  <meta name="description" content="Polityka prywatności aplikacji StudiujWŁodzi: jakie dane są przetwarzane (żadne konto, żadne śledzenie) i jak działa aplikacja offline." />
-  <link rel="canonical" href="https://konradxmalinowski.github.io/StudyLodz/privacy.html" />
-  <link rel="icon" href="assets/favicon.png" />
-  <link rel="stylesheet" href="styles.css" />
-  <script src="i18n.js" defer></script>
-  <script src="nav.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f2ec">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Polityka prywatności | StudiujWŁodzi</title>
+  <meta name="description" content="Aplikacja StudiujWŁodzi nie ma konta ani analityki. Tu jest opisane, co zapisuje na urządzeniu i kiedy łączy się z internetem.">
+  <link rel="canonical" href="https://konradxmalinowski.github.io/StudyLodz/privacy.html">
+  <link rel="alternate" hreflang="pl" href="https://konradxmalinowski.github.io/StudyLodz/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://konradxmalinowski.github.io/StudyLodz/en/privacy.html">
+  <meta property="og:title" content="Polityka prywatności | StudiujWŁodzi">
+  <meta property="og:description" content="Aplikacja StudiujWŁodzi nie ma konta ani analityki. Tu jest opisane, co zapisuje na urządzeniu i kiedy łączy się z internetem.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:url" content="https://konradxmalinowski.github.io/StudyLodz/privacy.html">
+  <meta property="og:image" content="https://konradxmalinowski.github.io/StudyLodz/assets/hero.jpg">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="site.css">
 </head>
-<body data-page="privacy">
+<body>
+  <a class="skip" href="#main">Przejdź do treści</a>
+  <header class="top"><div class="wrap">
+    <a class="name" href="./"><img src="assets/icon.png" width="28" height="28" alt="">StudiujWŁodzi</a>
+    <nav aria-label="Główna">
+      <a href="./">Strona główna</a>
+      <a href="en/privacy.html" hreflang="en" lang="en">English</a>
+    </nav>
+  </div></header>
 
-  <header class="site-header">
-    <div class="wrap site-header__inner">
-      <a class="brand" href="index.html">
-        <img src="assets/icon.png" alt="" class="brand__mark" width="28" height="28" />
-        <span>StudiujWŁodzi</span>
-      </a>
-      <button type="button" class="nav-toggle" aria-label="Otwórz menu" aria-expanded="false" aria-controls="site-nav">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="site-nav" id="site-nav" aria-label="Nawigacja">
-        <a href="index.html" data-i18n="nav_home">Strona główna</a>
-        <a href="https://github.com/konradxmalinowski/StudyLodz" target="_blank" rel="noopener" data-i18n="nav_source">Kod źródłowy</a>
-        <button type="button" class="lang-toggle" aria-label="Switch to English">EN</button>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="problem">
-      <div class="wrap problem__inner policy">
-        <p class="eyebrow" data-i18n="privacy_updated">Ostatnia aktualizacja: lipiec 2026</p>
-        <h1 data-i18n="privacy_h1">Polityka prywatności</h1>
-        <p data-i18n="privacy_intro">
-          StudiujWŁodzi jest aplikacją bez konta, bez logowania i bez serwera — wszystkie treści
-          (uczelnie, zniżki, stypendia, opis miasta) są wbudowane w aplikację i nie wymagają
-          połączenia z internetem. Poniżej opisujemy dokładnie, jakie dane są przetwarzane.
-        </p>
-
-        <h2 data-i18n="privacy_s1_title">Jakie dane zbieramy</h2>
-        <p data-i18n="privacy_s1_body">
-          Żadne. Aplikacja nie wymaga rejestracji ani logowania, nie zbiera danych osobowych,
-          nie zawiera analityki ani śledzenia zachowań użytkownika i nie wysyła żadnych danych na
-          żaden serwer należący do twórcy aplikacji.
-        </p>
-
-        <h2 data-i18n="privacy_s2_title">Dane przechowywane lokalnie na urządzeniu</h2>
-        <p data-i18n="privacy_s2_body">
-          Jedyną informacją zapisywaną lokalnie jest wybrany motyw kolorystyczny (jasny / ciemny),
-          przechowywany w pamięci urządzenia (AsyncStorage na iOS/Android, localStorage w wersji
-          web) pod kluczem <code>APP_COLOR_SCHEME_OVERRIDE</code>. Ta wartość nigdy nie opuszcza
-          urządzenia i nie jest w żaden sposób powiązana z tożsamością użytkownika. Ta strona
-          internetowa (ta, którą teraz czytasz) osobno zapamiętuje wybrany język interfejsu w
-          pamięci przeglądarki (localStorage) pod kluczem <code>site_lang</code> — ta wartość
-          również nigdy nie opuszcza przeglądarki.
-        </p>
-
-        <h2 data-i18n="privacy_s3_title">Połączenia z usługami zewnętrznymi</h2>
-        <p data-i18n="privacy_s3_body">
-          Aplikacja łączy się z internetem tylko w jednym przypadku: gdy użytkownik otworzy
-          interaktywną mapę kampusów. Wtedy pobierane są kafelki mapy z serwera CARTO
-          (<code>basemaps.cartocdn.com</code>) oraz biblioteka Leaflet.js z <code>unpkg.com</code>.
-          Te usługi mogą technicznie zarejestrować adres IP urządzenia jako część standardowej
-          obsługi żądania HTTP — twórca aplikacji nie ma dostępu do tych danych i nie przekazuje
-          im żadnych dodatkowych informacji o użytkowniku.
-        </p>
-
-        <h2 data-i18n="privacy_s4_title">Linki zewnętrzne</h2>
-        <p data-i18n="privacy_s4_body">
-          Ekrany stypendiów i zniżek zawierają odnośniki do stron zewnętrznych (np. gov.pl,
-          kartalodzianina.pl, strony uczelni i partnerów zniżkowych). Po opuszczeniu aplikacji te
-          strony podlegają własnym politykom prywatności, niezależnym od StudiujWŁodzi.
-        </p>
-
-        <h2 data-i18n="privacy_s5_title">Prawa użytkownika</h2>
-        <p data-i18n="privacy_s5_body">
-          Ponieważ aplikacja nie zbiera ani nie przechowuje żadnych danych osobowych poza
-          urządzeniem użytkownika, nie ma potrzeby składania wniosków o dostęp, poprawę czy
-          usunięcie danych — nic takiego nie jest nigdzie przechowywane. Usunięcie aplikacji
-          usuwa również lokalnie zapisaną preferencję motywu.
-        </p>
-
-        <h2 data-i18n="privacy_s6_title">Zmiany w polityce prywatności</h2>
-        <p data-i18n="privacy_s6_body">
-          Jeśli w przyszłości aplikacja zacznie przetwarzać dodatkowe dane (np. w wyniku nowej
-          funkcji), ta strona zostanie odpowiednio zaktualizowana przed wydaniem takiej zmiany.
-        </p>
-
-        <h2 data-i18n="privacy_s7_title">Kontakt</h2>
-        <p data-i18n="privacy_s7_body">
-          Pytania dotyczące prywatności można kierować przez
-          <a href="https://github.com/konradxmalinowski/StudyLodz/issues" target="_blank" rel="noopener">zgłoszenie na GitHubie</a>.
-        </p>
-      </div>
+  <main id="main" class="wrap">
+    <section class="policy">
+      <h1>Polityka prywatności</h1>
+      <p class="muted">Ostatnia zmiana: 25 grudnia 2026</p>
+      <h2>Jakie dane zbiera aplikacja</h2>
+      <p>Żadnych. Aplikacja nie wymaga rejestracji ani logowania, nie zbiera danych osobowych, nie ma analityki i niczego nie wysyła na serwer autora.</p>
+      <h2>Co zostaje na urządzeniu</h2>
+      <p>Tylko wybrany wygląd, jasny lub ciemny. Aplikacja zapisuje go w pamięci urządzenia (AsyncStorage na iOS i Androidzie, localStorage w przeglądarce) pod kluczem <code>APP_COLOR_SCHEME_OVERRIDE</code>. Ta wartość nie opuszcza urządzenia. Usunięcie aplikacji usuwa także ją.</p>
+      <h2>Kiedy aplikacja łączy się z internetem</h2>
+      <p>Gdy wyświetla mapę kampusów. Pobiera wtedy kafelki mapy z <code>basemaps.cartocdn.com</code> (CARTO) i bibliotekę Leaflet z <code>unpkg.com</code>. Te serwery mogą zapisać adres IP urządzenia, tak jak przy każdym połączeniu. Autor aplikacji nie ma dostępu do tych danych.</p>
+      <h2>Odnośniki do innych stron</h2>
+      <p>Ekrany stypendiów i zniżek prowadzą między innymi do gov.pl, strony Karty Łodzianina, uczelni i partnerów. Te strony mają własne polityki prywatności.</p>
+      <h2>Ta strona internetowa</h2>
+      <p>Nie używa plików cookie i niczego nie zapisuje w przeglądarce. Jest hostowana na GitHub Pages, a GitHub może zapisywać adresy IP osób, które ją otwierają.</p>
+      <h2>Prawa użytkownika</h2>
+      <p>Autor nie ma żadnych danych użytkowników, więc nie ma też czego udostępnić, poprawić ani usunąć.</p>
+      <h2>Zmiany</h2>
+      <p>Jeśli aplikacja zacznie przetwarzać inne dane, ta strona zmieni się przed wydaniem takiej wersji.</p>
+      <h2>Kontakt</h2>
+      <p>Pytania o prywatność można zadać <a href="https://github.com/konradxmalinowski/StudyLodz/issues">w zgłoszeniu na GitHubie</a>.</p>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap site-footer__inner">
-      <p data-i18n="footer_tagline">StudiujWŁodzi — Konrad Malinowski</p>
-      <p><a href="https://github.com/konradxmalinowski/StudyLodz" target="_blank" rel="noopener">GitHub</a> · <span data-i18n="footer_license">Licencja MIT</span></p>
-    </div>
-  </footer>
-
+  <footer><div class="wrap muted">
+    <span>Autor: <a href="https://konrad.malinowski.ct8.pl/pl/">Konrad Malinowski</a></span>
+    <span><a href="privacy.html">Polityka prywatności</a>, <a href="https://github.com/konradxmalinowski/StudyLodz/blob/main/LICENSE">licencja MIT</a></span>
+  </div></footer>
 </body>
 </html>
