@@ -2,13 +2,28 @@
 
 ---
 
-## UI Unification — Consistent Structure & Animations (2026)
+## 1.1.0 (2026-12-25)
+
+First release with a downloadable Android APK.
+
+- New app icon and splash screen in place of the Expo template
+- Campus map: pins were up to about 2 km off, now they come from OpenStreetMap; the preview and the full map share one list
+- The map says it needs internet when there is none, and works in the browser build
+- Map moved from Leaflet with CARTO tiles, which now require an API key, to MapLibre with OpenFreeMap
+- Cost chart shows full category names instead of cut-off ones
+- Home heading is no longer cut off on phones
+- Six dead partner links replaced and one removed
+- Dependencies aligned with Expo SDK 54; the previous mix did not pass `expo-doctor`
+- Unused permissions and unused template components removed
+- Android build and emulator smoke test on every pull request that touches the app
+
+## UI Unification: Consistent Structure & Animations (2026)
 
 Audit-driven pass to eliminate structural inconsistencies across all six tab screens. No new features; only parity fixes.
 
 ### Animations
 
-- `scholarship.tsx` and `costs.tsx` had no entrance animations — every other screen used `AnimatedCard`. Both screens now wrap their sections in staggered `AnimatedCard` blocks (`delay: 0 / 100 / 200 / 300 ms`).
+- `scholarship.tsx` and `costs.tsx` had no entrance animations, every other screen used `AnimatedCard`. Both screens now wrap their sections in staggered `AnimatedCard` blocks (`delay: 0 / 100 / 200 / 300 ms`).
 
 ### LinearGradient removal
 
@@ -21,7 +36,7 @@ Audit-driven pass to eliminate structural inconsistencies across all six tab scr
 
 ### Typography token
 
-- Added `subtitleParagraph` type to `ThemedText` — `{ fontSize: 16, lineHeight: 22, opacity: 0.75 }`. Replaced copy-pasted `styles.subtitle` in `scholarship.tsx`, `costs.tsx`, and `discounts.tsx`.
+- Added `subtitleParagraph` type to `ThemedText`: `{ fontSize: 16, lineHeight: 22, opacity: 0.75 }`. Replaced copy-pasted `styles.subtitle` in `scholarship.tsx`, `costs.tsx`, and `discounts.tsx`.
 
 ### Spacing
 
@@ -51,29 +66,29 @@ All card-level elements now use `borderRadius: 16`. Before this change values we
 
 ---
 
-## UI Polish — Visual Hierarchy & Authenticity (2026)
+## UI Polish: Visual Hierarchy & Authenticity (2026)
 
 A targeted pass to reduce the generic "AI-generated" feel of the UI without changing app structure or functionality. Every change is grounded in a specific diagnosis.
 
 ### Typography
 
-- Added `caption` type to `ThemedText` — `fontSize: 12, lineHeight: 16, opacity: 0.55`. Fills the gap between `default` (16 px) and icon-level labels.
-- Added `overline` type — `fontSize: 11, fontWeight: 600, letterSpacing: 0.8, textTransform: uppercase`. Available for future section labels.
+- Added `caption` type to `ThemedText`: `fontSize: 12, lineHeight: 16, opacity: 0.55`. Fills the gap between `default` (16 px) and icon-level labels.
+- Added `overline` type, `fontSize: 11, fontWeight: 600, letterSpacing: 0.8, textTransform: uppercase`. Available for future section labels.
 
 ### Home screen (`index.tsx`)
 
 - Section cards now carry individual `accentColor` values (`#4E56C0` for study, `#2E8B57` for city). Each card renders a `borderTopWidth: 3` stripe in its accent color and a rounded icon container (`backgroundColor: accentColor + '18'`).
-- Removed the catch-all `tintColor` from CTA buttons — each button now uses its section's own accent color.
+- Removed the catch-all `tintColor` from CTA buttons, each button now uses its section's own accent color.
 - Tightened card padding (30 → 24 px), gap (20 → 14 px), and font size (16 → 15 px) for a denser, less padded-out look.
 
 ### Cost of Living calculator (`costs.tsx`)
 
 - Each category card now uses its own data color (`#FF6384`, `#36A2EB`, `#FFCE56`, `#4BC0C0`) for: icon, value text, slider track, and thumb. Previously these colors were only used in the pie chart.
-- Added `borderLeftWidth: 4` with the category color to each card — visually ties the card to its chart segment.
+- Added `borderLeftWidth: 4` with the category color to each card, visually ties the card to its chart segment.
 
 ### Scholarship screen (`scholarship.tsx`)
 
-- Scholarship amounts (e.g., `600–1200 PLN/mies.`) are now wrapped in a pill badge: `borderRadius: 20`, `backgroundColor: tintColor + '1A'`, `paddingHorizontal: 10`. Previously just colored text.
+- Scholarship amounts (e.g., `600-1200 PLN/mies.`) are now wrapped in a pill badge: `borderRadius: 20`, `backgroundColor: tintColor + '1A'`, `paddingHorizontal: 10`. Previously just colored text.
 
 ### Discounts screen (`discounts.tsx`)
 
@@ -83,11 +98,11 @@ A targeted pass to reduce the generic "AI-generated" feel of the UI without chan
 
 - Search bar now has a magnifying glass icon inside a rounded container (`borderRadius: 12`) instead of a plain bordered `TextInput`.
 - Each university card now shows a small type badge (`Publiczna` / `Artystyczna`) beside the university name. Artystyczna badge uses a red tint (`#E05050`) to distinguish from the default indigo.
-- Chevron icon softened from `tintColor` to `#ccc`/`#555` — was competing with the badge for attention.
+- Chevron icon softened from `tintColor` to `#ccc`/`#555`: was competing with the badge for attention.
 
 ### About Łódź (`lodz.tsx`)
 
-- TIDBITS section ("Odkryj miasto") now uses a numbered style: a large `01`–`04` number (`fontWeight: 800, opacity: 0.1`) sits above the title, replacing the SF Symbol icon. Visually distinguishes this section from the adjacent BENEFITS grid which keeps the icon+title layout.
+- TIDBITS section ("Odkryj miasto") now uses a numbered style: a large `01`-`04` number (`fontWeight: 800, opacity: 0.1`) sits above the title, replacing the SF Symbol icon. Visually distinguishes this section from the adjacent BENEFITS grid which keeps the icon+title layout.
 
 ---
 
@@ -95,7 +110,7 @@ A targeted pass to reduce the generic "AI-generated" feel of the UI without chan
 
 ### Tablet Responsive Layout
 
-- Added `ContentContainer` component — max-width 900 px, `alignSelf: 'center'`, used on all six tab screens to prevent content from stretching across wide displays.
+- Added `ContentContainer` component, max-width 900 px, `alignSelf: 'center'`, used on all six tab screens to prevent content from stretching across wide displays.
 - Fixed `AnimatedCard`: `style` prop was being passed to the inner `AnimatedThemedView` instead of the outer `Pressable`. This prevented `flex: 1` from participating in row flex containers. Moving the prop to `Pressable` fixed equal-width grid columns on tablet.
 - All grid layouts switched from pixel-based widths (`col2Width`) to `flexBasis: '48%'` (no `flexGrow`). Pixel widths did not account for nested container padding (AnimatedCard + ThemedView), causing overflow on tablet.
 - Added `contentWidth`, `col2Width`, and `columns` to `useResponsive` hook for future use.
@@ -106,7 +121,7 @@ A targeted pass to reduce the generic "AI-generated" feel of the UI without chan
 - Resolved WebView-in-ScrollView gesture conflict. When a `WebView` is nested inside a `ScrollView`, the parent intercepts touch events before they reach Leaflet. Fixed by:
   1. Wrapping the WebView in `<View pointerEvents="none">` so the preview is purely visual.
   2. Adding an absolutely-positioned "Otwórz mapę" `Pressable` overlay.
-  3. Navigating to `app/modal.tsx` with `params.map = 'campuses'`, where the WebView is the only scrollable surface — Leaflet receives all gestures correctly.
+  3. Navigating to `app/modal.tsx` with `params.map = 'campuses'`, where the WebView is the only scrollable surface - Leaflet receives all gestures correctly.
 
 ### Bug Fixes
 
@@ -132,7 +147,7 @@ A targeted pass to reduce the generic "AI-generated" feel of the UI without chan
 
 ---
 
-## Code Audit — Rounds 1–3 (2025)
+## Code Audit: Rounds 1-3 (2025)
 
 Three-pass production-readiness audit. All critical and functional issues resolved.
 
@@ -145,7 +160,7 @@ Three-pass production-readiness audit. All critical and functional issues resolv
 | Functional / UX bugs | 4 | 4 |
 | Warnings (potential issues) | 14 | 13 |
 | Code quality / dead code | 11 | 9 |
-| Requires manual action | 2 | — |
+| Requires manual action | 2 | - |
 | **Total** | **37** | **32** |
 
 ### Resolved
@@ -164,7 +179,7 @@ Three-pass production-readiness audit. All critical and functional issues resolv
 
 #### `app/(tabs)/index.tsx`
 - **[WARNING]** `useEffect` missing `imageOpacity`, `titleTranslateY` in deps array.
-- **[BUG]** `wordWrap: 'break-word'` removed — invalid React Native style property.
+- **[BUG]** `wordWrap: 'break-word'` removed, invalid React Native style property.
 - **[QUALITY]** Removed redundant `display: 'flex'` (default in RN).
 
 #### `app/(tabs)/lodz.tsx`
@@ -172,7 +187,7 @@ Three-pass production-readiness audit. All critical and functional issues resolv
 - **[QUALITY]** `key={index}` → `key={section.title}` in `SECTIONS.map()`.
 
 #### `app/(tabs)/costs.tsx`
-- **[BUG]** `<ThemedText>&nbsp;</ThemedText>` — HTML entity doesn't work in RN. Removed; `justifyContent: 'space-between'` handles layout correctly.
+- **[BUG]** `<ThemedText>&nbsp;</ThemedText>`: HTML entity doesn't work in RN. Removed; `justifyContent: 'space-between'` handles layout correctly.
 
 #### `app/(tabs)/study.tsx`
 - **[QUALITY]** Removed unused `Link` import.
@@ -186,10 +201,10 @@ Three-pass production-readiness audit. All critical and functional issues resolv
 - **[WARNING]** Missing null-check for `imageSource`. Added guard with error message.
 
 #### `components/presentation-hero.tsx`
-- **[CRITICAL]** `require('@/assets/images/image2.jpg')` — file did not exist. Changed to `image.jpg`.
+- **[CRITICAL]** `require('@/assets/images/image2.jpg')`: file did not exist. Changed to `image.jpg`.
 
 #### `components/study-map.web.tsx`
-- **[WARNING]** Returned `null` — map was invisible on web. Replaced with an informational fallback UI.
+- **[WARNING]** Returned `null`: map was invisible on web. Replaced with an informational fallback UI.
 
 #### `components/animated-category-item.tsx`
 - **[WARNING]** `useEffect` deps array completed: `[opacity, translateY, index]`.
@@ -207,7 +222,7 @@ Three-pass production-readiness audit. All critical and functional issues resolv
 - **[WARNING]** Removed unnecessary `if (AsyncStorage)` guard (always truthy).
 
 #### `hooks/use-color-scheme.web.ts`
-- **[CRITICAL]** Missing `loadOverride` export. `app/_layout.tsx` imports it from `@/hooks/use-color-scheme` — on web the `.web.ts` resolver was used where `loadOverride` was `undefined`. Calling it threw `TypeError: loadOverride is not a function`. Added no-op export.
+- **[CRITICAL]** Missing `loadOverride` export. `app/_layout.tsx` imports it from `@/hooks/use-color-scheme`: on web the `.web.ts` resolver was used where `loadOverride` was `undefined`. Calling it threw `TypeError: loadOverride is not a function`. Added no-op export.
 
 #### `constants/theme.ts`
 - **[QUALITY]** Removed unused `Fonts` export and `Platform` import.
@@ -224,9 +239,9 @@ Three-pass production-readiness audit. All critical and functional issues resolv
 
 ### Requires manual action
 
-1. **`eas.json`** — fill in `submit.production` (`applicationId` for Android, `appleId`/`ascAppId` for iOS) before submitting to app stores.
+1. **`eas.json`**: fill in `submit.production` (`applicationId` for Android, `appleId`/`ascAppId` for iOS) before submitting to app stores.
 
 ### Known limitations (non-blocking)
 
-- `components/hello-wave.tsx` — renders a wrench icon, not a waving hand. Name is misleading.
+- `components/hello-wave.tsx`: renders a wrench icon, not a waving hand. Name is misleading.
 - No unit tests. `package.json` has no `test` script.

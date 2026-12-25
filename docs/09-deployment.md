@@ -1,6 +1,23 @@
 # Deployment
 
-All builds and store submission are handled via **EAS Build** (Expo Application Services). Local Xcode and Android Studio are not required for production builds.
+## Android APK on GitHub Releases
+
+1. Raise `version` and `android.versionCode` in `app.json` and `version` in `package.json`, then add an entry to `docs/CHANGELOG.md`.
+2. Merge to `main` and push a tag, for example `git tag v1.1.0 && git push origin v1.1.0`.
+3. The `Android` workflow builds the APK and opens every screen on an emulator.
+4. Download the `apk-unsigned-for-release` artifact. It carries only the public debug key, so sign it with the release key:
+   ```sh
+   apksigner sign --ks <release.jks> --out StudiujWLodzi-1.1.0.apk app-release.apk
+   apksigner verify --print-certs StudiujWLodzi-1.1.0.apk
+   ```
+5. Attach the signed APK and its SHA-256 to the GitHub release.
+
+The release key never goes to the repository or to CI. Android refuses updates signed with another key, so a lost key
+means users have to reinstall the app.
+
+## Stores
+
+Store builds and submission are handled via **EAS Build** (Expo Application Services). Local Xcode and Android Studio are not required for production builds.
 
 For detailed step-by-step instructions including Apple ID setup, App Store Connect configuration, and Google Play Console setup, see the comprehensive guide in [`docs/BUILD.md`](./BUILD.md).
 
@@ -15,7 +32,7 @@ Defined in `eas.json`:
 | `production` | iOS | `.ipa` | App Store submission |
 | `production` | Android | `.aab` | Google Play submission |
 
-`autoIncrement: true` is set on the production profile — build numbers increment automatically on each production build.
+`autoIncrement: true` is set on the production profile, build numbers increment automatically on each production build.
 
 ## Quick Reference Commands
 
@@ -53,7 +70,7 @@ eas submit --platform all --latest
 ## Releasing a New Version
 
 1. Update `"version"` in `app.json` (e.g., `"1.0.1"`)
-2. Build numbers are auto-incremented — no manual change needed
+2. Build numbers are auto-incremented, no manual change needed
 3. Run the production build and submit:
    ```sh
    eas build --platform all --profile production
@@ -89,20 +106,20 @@ https://expo.dev/accounts/konradxmalinowski/projects/StudiujWLodzi/builds
 
 ## CI/CD
 
-`.github/workflows/ci.yml` runs lint, typecheck, and the Jest test suite on every push/PR to `main`. It does not build or submit the app — native builds are still triggered manually via the EAS CLI.
+`.github/workflows/ci.yml` runs lint, typecheck, and the Jest test suite on every push/PR to `main`. It does not build or submit the app, native builds are still triggered manually via the EAS CLI.
 
 `.github/workflows/deploy-landing.yml` validates and deploys the marketing site in `website/` to the `gh-pages` branch whenever `website/**` changes on `main`.
 
 ## Rolling Back
 
-**Website (`website/`):** deploys are just a git-tracked static site — revert the offending commit and push; `deploy-landing.yml` redeploys automatically:
+**Website (`website/`):** deploys are just a git-tracked static site, revert the offending commit and push; `deploy-landing.yml` redeploys automatically:
 ```sh
 git revert <bad-commit-sha>
 git push
 ```
 
-**Mobile app:** native releases can't be rolled back the way a web deploy can — once a build is live in the App Store / Google Play, the only options are:
+**Mobile app:** native releases can't be rolled back the way a web deploy can, once a build is live in the App Store / Google Play, the only options are:
 - Submit a new build with the fix and request **expedited review** (Apple typically approves expedited requests within 24-48h for clear regressions)
 - If the issue is severe enough to warrant pulling the app, temporarily unpublish it from App Store Connect / Play Console while the fix is prepared
 
-There is currently no remote feature-flag/kill-switch mechanism in the app (out of scope at this project's size — see CLAUDE.md's "no global state management" convention), so a broken native release cannot be mitigated without shipping a new build.
+There is currently no remote feature-flag/kill-switch mechanism in the app (out of scope at this project's size), so a broken native release cannot be mitigated without shipping a new build.

@@ -27,7 +27,7 @@ export default function ParallaxScrollView({
   const { width } = useWindowDimensions();
   const isTablet = width >= TABLET_BREAKPOINT;
   const headerHeight = isTablet ? 360 : 250;
-  const contentPadding = isTablet ? 48 : 32;
+  const contentPadding = isTablet ? 48 : 0;
 
   const scrollRef = useAnimatedRef<Animated.ScrollView>();
   const scrollOffset = useScrollOffset(scrollRef);

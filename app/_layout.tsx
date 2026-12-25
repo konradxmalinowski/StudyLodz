@@ -66,7 +66,7 @@ export default function RootLayout() {
               name="modal"
               options={{
                 presentation: 'modal',
-                title: 'Kierunki Studiów',
+                title: 'Kierunki studiów',
                 headerRight: () => (
                   <Pressable
                     onPress={() => router.back()}

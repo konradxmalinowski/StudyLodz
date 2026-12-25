@@ -8,7 +8,6 @@ Thank you for your interest in contributing. Please follow the guidelines below 
 
 - [Node.js](https://nodejs.org/) LTS (v20 or later)
 - [npm](https://www.npmjs.com/) (bundled with Node.js)
-- Expo CLI: `npm install -g expo-cli` (optional — `npx expo` works without a global install)
 
 ---
 
@@ -29,7 +28,7 @@ npm start
 
 1. Fork the repository and create a branch from `main`.
 2. Keep each branch focused on one logical change.
-3. Run `npm run lint` — all lint errors must be fixed before opening a PR.
+3. Run `npm run lint`: all lint errors must be fixed before opening a PR.
 4. Test on at least two targets (e.g. iOS simulator + Android emulator, or phone + web).
 5. Open a pull request against `main` with a clear title and description of **what** changed and **why**.
 
@@ -64,17 +63,17 @@ docs:     documentation only
 
 ## Adding or Updating Data
 
-### Universities — `constants/universities.ts`
+### Universities: `constants/universities.ts`
 
 Follow the existing `University` type exactly. Do not change the type shape without updating every consuming screen (`study.tsx`, `modal.tsx`).
 
-### Discount partners — `constants/discounts.ts`
+### Discount partners: `constants/discounts.ts`
 
-Follow the existing `DiscountPartner` type. Category names in `DISCOUNT_PARTNERS` must exactly match entries in `DISCOUNT_CATEGORIES` — the filter in `discounts.tsx` does a strict string comparison.
+Follow the existing `DiscountPartner` type. Category names in `DISCOUNT_PARTNERS` must exactly match entries in `DISCOUNT_CATEGORIES`, the filter in `discounts.tsx` does a strict string comparison.
 
-### Campus map pins — `components/study-map.tsx`
+### Campus map pins: `constants/campuses.ts`
 
-Coordinates are hardcoded Leaflet marker positions. To add or correct a pin, find the exact GPS coordinates on [openstreetmap.org](https://www.openstreetmap.org) and update both `study-map.tsx` (preview) and the `CAMPUSES_MAP_HTML` constant in `app/modal.tsx` (interactive modal).
+Take the coordinates from [openstreetmap.org](https://www.openstreetmap.org). The preview and the full-screen map read the same list, and a test checks that every university has a pin inside Łódź.
 
 ---
 

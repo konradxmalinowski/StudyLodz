@@ -10,12 +10,12 @@ The central theme hook. Returns `'light'` or `'dark'`.
 3. If an override exists (`'light'` or `'dark'`), returns that regardless of system preference
 4. Otherwise returns the system preference, defaulting to `'light'` if unavailable
 
-**Module-level state:** The override is stored in a module-level `_override` variable — not in React state. A plain `listeners[]` array is used to re-render all subscribers when the override changes.
+**Module-level state:** The override is stored in a module-level `_override` variable, not in React state. A plain `listeners[]` array is used to re-render all subscribers when the override changes.
 
 **Public API:**
-- `useColorScheme()` — hook, returns `ColorSchemeName`
-- `loadOverride()` — async function, reads from AsyncStorage; called once in `app/_layout.tsx` before the app renders
-- `setColorSchemeOverride(value)` — async function; persists and notifies all subscribers
+- `useColorScheme()`: hook, returns `ColorSchemeName`
+- `loadOverride()`: async function, reads from AsyncStorage; called once in `app/_layout.tsx` before the app renders
+- `setColorSchemeOverride(value)`: async function; persists and notifies all subscribers
 
 **Web variant (`hooks/use-color-scheme.web.ts`):** Same API but uses `localStorage` synchronously at module init instead of an async `AsyncStorage.getItem`. This avoids a flash-of-wrong-theme on web, where module init happens before the first render.
 
@@ -60,7 +60,7 @@ useResponsive(): {
 ```
 
 **Exported constants:**
-- `TABLET_BREAKPOINT = 768` — used in `ParallaxScrollView` and `ContentContainer`
-- `CONTENT_MAX_WIDTH = 900` — used in `ContentContainer` and `ParallaxScrollView`
+- `TABLET_BREAKPOINT = 768`: used in `ParallaxScrollView` and `ContentContainer`
+- `CONTENT_MAX_WIDTH = 900`: used in `ContentContainer` and `ParallaxScrollView`
 
 **When to use `col2Width`:** Only for components that need a precise pixel width for a two-column item (e.g., chart sizing). For CSS grid layouts, prefer `flexBasis: '48%'`.

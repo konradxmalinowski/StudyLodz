@@ -4,10 +4,10 @@
 
 - **React Native** 0.81.5 with **Expo SDK 54**
 - **React** 19.1.0
-- **Expo Router** v6 — file-based routing
+- **Expo Router** v6, file-based routing
 - **TypeScript** 5.9 in strict mode
 - **New Architecture enabled** (`newArchEnabled: true` in `app.json`)
-- **React Compiler enabled** (`experiments.reactCompiler: true`) — automatic memoization at build time
+- **React Compiler enabled** (`experiments.reactCompiler: true`), automatic memoization at build time
 
 ## Navigation Structure
 
@@ -15,7 +15,7 @@ Navigation is built on two nested navigators provided by Expo Router (which wrap
 
 ```
 Stack (root)
-├── (tabs)          — renders the bottom tab navigator
+├── (tabs)          - renders the bottom tab navigator
 │   ├── index       Główna / Home
 │   ├── study       Przewodnik / University guide
 │   ├── lodz        O Lodzi / About Lodz
@@ -53,9 +53,9 @@ Routes follow Expo Router file-based conventions:
 | `/scholarship` | `app/(tabs)/scholarship.tsx` |
 | `/costs` | `app/(tabs)/costs.tsx` |
 | `/discounts` | `app/(tabs)/discounts.tsx` |
-| `/modal?university=X` | `app/modal.tsx` — university detail |
-| `/modal?image=X` | `app/modal.tsx` — full-screen image viewer |
-| `/modal?map=campuses` | `app/modal.tsx` — interactive campus map |
+| `/modal?university=X` | `app/modal.tsx` - university detail |
+| `/modal?image=X` | `app/modal.tsx` - full-screen image viewer |
+| `/modal?map=campuses` | `app/modal.tsx` - interactive campus map |
 
 Navigation between tabs uses the Expo Router `<Tabs>` component. Navigation to the modal uses `router.push({ pathname: '/modal', params: { ... } })`.
 
@@ -85,7 +85,7 @@ Every scrollable screen (all tabs except Home, which uses `ParallaxScrollView`) 
 - Horizontal padding: 24 px on phones, 48 px on tablets
 - Max-width: 900 px with `alignSelf: 'center'` on tablets
 
-Do not add horizontal padding directly to screen-level `ScrollView` or card children — that's `ContentContainer`'s job.
+Do not add horizontal padding directly to screen-level `ScrollView` or card children, that's `ContentContainer`'s job.
 
 ### IconSymbol
 All SF Symbol names (the iOS convention) are used everywhere. On iOS, `icon-symbol.ios.tsx` renders native SF Symbols. On Android and web, `icon-symbol.tsx` maps each SF Symbol name to the closest Material Icon. Any new icon used in the codebase requires a mapping entry added to the `MAPPING` object in `icon-symbol.tsx`.
@@ -107,9 +107,9 @@ All SF Symbol names (the iOS convention) are used everywhere. On iOS, `icon-symb
 ### Cards
 Standard card styling across all screens:
 - `borderRadius: 16`
-- `padding: 16–24`
+- `padding: 16-24`
 - `lightColor="#f9f9f9"` / `darkColor="#1c1c1e"` passed to `ThemedView`
-- Shadow: `shadowOpacity: 0.06–0.1`, `elevation: 2–5`
+- Shadow: `shadowOpacity: 0.06-0.1`, `elevation: 2-5`
 
 Category-specific cards (Costs screen) additionally use a `borderLeftWidth: 4` stripe in the category's data color.
 
@@ -140,7 +140,6 @@ All animations use React Native Reanimated 4 with the Worklet API:
 | Parallax header | `ParallaxScrollView` | `useScrollOffset`, `interpolate` |
 | Card press scale | `AnimatedCard` (when `onPress` present) | `withSpring` |
 | Collapsible chevron rotate | `Collapsible` | `withSpring`, `useAnimatedStyle` |
-| Waving hand | `HelloWave` | `withRepeat`, `withTiming` |
 | Image fade-in | `index.tsx`, `lodz.tsx` | `useSharedValue`, `withTiming` |
 | Title slide-up | `index.tsx` | `useSharedValue`, `withTiming`, `interpolate` |
 | Custom switch slide | `CustomSwitch` | `useSharedValue`, `withTiming` |
@@ -161,7 +160,7 @@ The `useResponsive` hook returns:
 }
 ```
 
-The `TABLET_BREAKPOINT` is 768 px and `CONTENT_MAX_WIDTH` is 900 px — both exported from `use-responsive.ts` and used in `ContentContainer` and `ParallaxScrollView`.
+The `TABLET_BREAKPOINT` is 768 px and `CONTENT_MAX_WIDTH` is 900 px, both exported from `use-responsive.ts` and used in `ContentContainer` and `ParallaxScrollView`.
 
 ## Theme System
 

@@ -1,0 +1,23 @@
+name: Outdated data
+description: A price, discount, address or link is wrong
+labels: [data]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Screen and entry
+      placeholder: Zniżki, MPK Łódź
+    validations:
+      required: true
+  - type: input
+    id: value
+    attributes:
+      label: Correct value
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link to the source
+    validations:
+      required: true

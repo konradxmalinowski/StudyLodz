@@ -6,7 +6,7 @@
 |---|---|---|
 | Node.js | 20 LTS or later | Required |
 | npm | 10+ | Bundled with Node.js |
-| Expo Go | Latest | Only for quick preview — see note below |
+| Expo Go | Latest | Only for quick preview - see note below |
 | Xcode | 15+ | iOS builds only; macOS only |
 | Android Studio | Latest + SDK 34+ | Android builds only |
 | EAS CLI | 16.25+ | Cloud builds and store submission |
@@ -24,8 +24,8 @@ npm install
 ## Environment Variables
 
 This project has no `.env` files and no runtime environment variables. All configuration is in:
-- `app.json` — Expo app config (bundle ID, icons, splash screen, EAS project ID)
-- `eas.json` — EAS build and submit profiles
+- `app.json`: Expo app config (bundle ID, icons, splash screen, EAS project ID)
+- `eas.json`: EAS build and submit profiles
 
 ## Running Locally
 
@@ -34,10 +34,10 @@ This project has no `.env` files and no runtime environment variables. All confi
 npm start
 ```
 Expo dev tools open in the browser. Then:
-- Press `i` — iOS simulator (macOS only)
-- Press `a` — Android emulator
-- Press `w` — Web browser
-- Scan QR code — Physical device with Expo Go (limited, see note above)
+- Press `i`: iOS simulator (macOS only)
+- Press `a`: Android emulator
+- Press `w`: Web browser
+- Scan QR code - Physical device with Expo Go (limited, see note above)
 
 ### Platform shortcuts
 ```sh

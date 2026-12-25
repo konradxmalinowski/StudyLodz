@@ -32,7 +32,7 @@ export class ErrorBoundary extends Component<Props, State> {
             Coś poszło nie tak
           </ThemedText>
           <ThemedText style={styles.message}>
-            Wystąpił nieoczekiwany błąd. Spróbuj ponownie — jeśli problem się powtórzy,
+            Wystąpił nieoczekiwany błąd. Spróbuj ponownie. Jeśli problem się powtórzy,
             zrestartuj aplikację.
           </ThemedText>
           <Pressable

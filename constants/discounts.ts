@@ -24,16 +24,16 @@ export const DISCOUNT_PARTNERS: DiscountPartner[] = [
     category: 'Transport publiczny',
     discount: '50% na bilet jednorazowy i miesięczny (bilet ulgowy)',
     address: 'al. Politechniki 5, Łódź',
-    url: 'https://www.mpk.lodz.pl/bilety',
+    url: 'https://www.mpk.lodz.pl',
   },
 
   // Kultura i sztuka
   {
     name: 'Teatr Wielki w Łodzi',
     category: 'Kultura i sztuka',
-    discount: '50% na bilety — z ważną legitymacją studencką',
+    discount: '50% na bilety z ważną legitymacją studencką',
     address: 'pl. Dąbrowskiego 1, Łódź',
-    url: 'https://teatr-wielki.lodz.pl',
+    url: 'https://www.operalodz.com',
   },
   {
     name: 'Teatr Nowy im. Kazimierza Dejmka',
@@ -50,7 +50,7 @@ export const DISCOUNT_PARTNERS: DiscountPartner[] = [
     url: 'https://msl.org.pl',
   },
   {
-    name: 'EC1 Łódź – Miasto Kultury',
+    name: 'EC1 Łódź, Miasto Kultury',
     category: 'Kultura i sztuka',
     discount: 'Bilety ulgowe do centrum nauki i sztuki',
     address: 'ul. Targowa 1/3, Łódź',
@@ -75,9 +75,9 @@ export const DISCOUNT_PARTNERS: DiscountPartner[] = [
   {
     name: 'Aquapark Fala',
     category: 'Sport i rekreacja',
-    discount: 'Zniżki na bilety wstępu — okazanie legitymacji',
+    discount: 'Zniżki na bilety wstępu po okazaniu legitymacji',
     address: 'ul. Unii Lubelskiej 4, Łódź',
-    url: 'https://www.fala.lodz.pl',
+    url: 'https://aquapark.lodz.pl',
   },
   {
     name: 'Centrum Sportu i Rekreacji PŁ (AZS)',
@@ -101,7 +101,7 @@ export const DISCOUNT_PARTNERS: DiscountPartner[] = [
     address: 'Kampus PŁ, ul. Żeromskiego, Łódź',
   },
   {
-    name: 'Dom Studenta — kawiarnie i bufety',
+    name: 'Dom Studenta: kawiarnie i bufety',
     category: 'Gastronomia',
     discount: 'Zniżki na posiłki w bufetach akademickich',
   },
@@ -116,15 +116,14 @@ export const DISCOUNT_PARTNERS: DiscountPartner[] = [
   {
     name: 'Łódź Film Festival',
     category: 'Edukacja i rozwój',
-    discount: 'Akredytacje i bilety studenckie — dla studentów Szkoły Filmowej i innych uczelni',
-    url: 'https://lodzfilmfestival.com',
+    discount: 'Akredytacje i bilety studenckie dla studentów Szkoły Filmowej i innych uczelni',
   },
   {
     name: 'Biblioteka Miejska w Łodzi',
     category: 'Edukacja i rozwój',
     discount: 'Bezpłatna karta biblioteczna dla studentów',
     address: 'ul. Gdańska 100/102, Łódź',
-    url: 'https://www.wimbp.lodz.pl',
+    url: 'https://www.biblioteka.lodz.pl',
   },
 
   // Zdrowie i uroda
@@ -133,12 +132,12 @@ export const DISCOUNT_PARTNERS: DiscountPartner[] = [
     category: 'Zdrowie i uroda',
     discount: 'Ulgowe wizyty i usługi stomatologiczne w klinikach Uniwersytetu Medycznego',
     address: 'ul. Pomorska 251, Łódź',
-    url: 'https://umed.lodz.pl',
+    url: 'https://umed.pl',
   },
   {
-    name: 'Salony fryzjerskie — wybrane',
+    name: 'Salony fryzjerskie (wybrane)',
     category: 'Zdrowie i uroda',
-    discount: 'Do 20% zniżki po okazaniu legitymacji — sprawdź listę partnerów na kartalodzianina.pl',
-    url: 'https://kartalodzianina.pl/mlodzi',
+    discount: 'Do 20% zniżki po okazaniu legitymacji, lista partnerów na kartalodzianina.pl',
+    url: 'https://kartalodzianina.pl',
   },
 ];

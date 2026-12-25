@@ -71,6 +71,8 @@ export default function CostsScreen() {
   const iconColor = colorScheme === 'dark' ? Colors.dark.icon : Colors.light.icon;
   const { isTablet, padding, screenWidth } = useResponsive();
 
+  const chartWidth = Math.min(screenWidth - padding * 2 - 32, 860);
+
   const [costs, setCosts] = useState(initialCosts);
 
   const totalCost = Object.values(costs).reduce((acc, value) => acc + value, 0);
@@ -79,8 +81,7 @@ export default function CostsScreen() {
     name: category.name,
     population: costs[category.key],
     color: category.color,
-    legendFontColor: colorScheme === 'dark' ? '#FFF' : '#000',
-    legendFontSize: 12,
+    share: Math.round((costs[category.key] / totalCost) * 100),
   }));
 
   useEffect(() => {
@@ -113,7 +114,7 @@ export default function CostsScreen() {
           <AnimatedCard delay={100}>
             <PieChart
               data={chartData}
-              width={Math.min(screenWidth - padding * 2 - 32, 860)}
+              width={chartWidth}
               height={220}
               chartConfig={{
                 backgroundColor: 'transparent',
@@ -126,8 +127,17 @@ export default function CostsScreen() {
               }}
               accessor="population"
               backgroundColor="transparent"
-              paddingLeft="15"
+              paddingLeft={String(chartWidth / 4)}
+              hasLegend={false}
             />
+            <View style={styles.legend}>
+              {chartData.map(({ name, color, share }) => (
+                <View key={name} style={styles.legendItem}>
+                  <View style={[styles.legendDot, { backgroundColor: color }]} />
+                  <ThemedText style={styles.legendText}>{name} {share}%</ThemedText>
+                </View>
+              ))}
+            </View>
           </AnimatedCard>
 
           <AnimatedCard delay={200}>
@@ -178,6 +188,26 @@ export default function CostsScreen() {
 const styles = StyleSheet.create({
   scroll: {
     flexGrow: 1,
+  },
+  legend: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+    columnGap: 16,
+    padding: 16,
+  },
+  legendItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  legendDot: {
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+  },
+  legendText: {
+    fontSize: 14,
   },
   categoriesGrid: {
     gap: 12,

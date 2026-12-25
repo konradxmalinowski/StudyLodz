@@ -25,7 +25,7 @@ export function ReadMore({ children, numberOfLines = 3 }: ReadMoreProps) {
 
   return (
     <View>
-      {/* Hidden full text used only to count actual lines — invisible, non-interactive */}
+      {/* Hidden full text used only to count actual lines - invisible, non-interactive */}
       <View pointerEvents="none" style={styles.hidden}>
         <ThemedText onTextLayout={handleHiddenLayout}>{children}</ThemedText>
       </View>

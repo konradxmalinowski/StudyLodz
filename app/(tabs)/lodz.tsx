@@ -21,13 +21,13 @@ const TIDBITS = [
     icon: 'figure.walk',
     title: 'Ulica Piotrkowska',
     description:
-      'Najdłuższy deptak w Europie z dziesiątkami kawiarni, restauracji i zjawiskowymi muralami.',
+      'Jeden z najdłuższych deptaków w Europie z dziesiątkami kawiarni, restauracji i zjawiskowymi muralami.',
   },
   {
     icon: 'bolt.fill',
     title: 'EC1 Łódź',
     description:
-      'Dawna elektrownia przekształcona w interaktywne centrum nauki i sztuki – idealne na weekend.',
+      'Dawna elektrownia przekształcona w interaktywne centrum nauki i sztuki, dobre na weekend.',
   },
   {
     icon: 'bag.fill',
@@ -48,7 +48,7 @@ const BENEFITS = [
     icon: 'banknote.fill',
     title: 'Koszty życia',
     description:
-      'Przystępniejsze niż w Warszawie — tańsze mieszkania, jedzenie i życie studenckie.',
+      'Przystępniejsze niż w Warszawie: tańsze mieszkania, jedzenie i życie studenckie.',
     lightColor: '#f9f9f9',
     darkColor: '#1c1c1e',
   },
@@ -56,7 +56,7 @@ const BENEFITS = [
     icon: 'theatermasks.fill',
     title: 'Kultura i wydarzenia',
     description:
-      'Festiwale filmowe (ŁFF), galerie, koncerty i alternatywne kluby — nigdy nie jest nudno.',
+      'Festiwale filmowe (ŁFF), galerie, koncerty i alternatywne kluby.',
     lightColor: '#f9f9f9',
     darkColor: '#1c1c1e',
   },
@@ -121,7 +121,7 @@ const SECTIONS = [
       content: 'Prawie 100 centrów SSC i dynamiczny rozwój sektorów IT, logistyki oraz obsługi klienta (BPO/IT) czynią Łódź atrakcyjnym rynkiem pracy.',
     },
     {
-      title: 'Manufaktura – Serce Rozrywki i Rekreacji',
+      title: 'Manufaktura: Serce Rozrywki i Rekreacji',
       image: require('@/assets/images/lodz1_jpg.jpg'),
       imageName: 'lodz1.jpg',
       content: 'Dawne fabryki Izraela Poznańskiego zostały przekształcone w tętniące życiem centrum handlowo-kulturalne, oferujące zakupy, rozrywkę i gastronomię.',
