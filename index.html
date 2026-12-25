@@ -27,7 +27,7 @@
     <nav aria-label="Główna">
       <a href="#uczelnie">Uczelnie</a>
       <a href="#ekrany">Ekrany</a>
-      <a href="#uruchomienie">Uruchomienie</a>
+      <a href="#instalacja">Instalacja</a>
       <a href="en/" hreflang="en" lang="en">English</a>
     </nav>
   </div></header>
@@ -39,7 +39,7 @@
         <p>StudiujWŁodzi to aplikacja na telefon dla osób, które wybierają studia w Łodzi albo właśnie się tu przeprowadzają. Ma kalkulator kosztów, przewodnik po uczelniach, mapę kampusów, stypendia i zniżki.</p>
         <p>Zrobiłem ją w listopadzie 2025 na hackathonie „APPetyt na studiowanie w Łodzi” na Uniwersytecie Łódzkim. Weszła do finałowej trójki spośród 13 zespołów.</p>
         <p class="actions">
-          <a class="button" href="#uruchomienie">Uruchom u siebie</a>
+          <a class="button" href="https://github.com/konradxmalinowski/StudyLodz/releases/latest/download/StudiujWLodzi.apk">Pobierz na Androida</a>
           <a href="https://github.com/konradxmalinowski/StudyLodz">Kod na GitHubie</a>
         </p>
       </div>
@@ -144,10 +144,12 @@
       </ul>
     </section>
 
-    <section id="uruchomienie" class="split run" aria-labelledby="uruchomienie-title">
+    <section id="instalacja" class="split run" aria-labelledby="instalacja-title">
       <div>
-        <h2 id="uruchomienie-title">Uruchom u siebie</h2>
-        <p>Gotowej paczki do pobrania nie ma, aplikację uruchamia się z kodu. Najszybciej w przeglądarce. Potrzebny jest Node.js 20 lub nowszy.</p>
+        <h2 id="instalacja-title">Instalacja</h2>
+        <p>Pobierz <a href="https://github.com/konradxmalinowski/StudyLodz/releases/latest/download/StudiujWLodzi.apk">plik APK</a> na telefon z Androidem 7.0 lub nowszym i otwórz go. Telefon zapyta o zgodę na instalację spoza sklepu Google Play. Sumę kontrolną i listę zmian ma <a href="https://github.com/konradxmalinowski/StudyLodz/releases/latest">strona wydania</a>.</p>
+        <h3>Uruchomienie z kodu</h3>
+        <p>Najszybciej w przeglądarce. Potrzebny jest Node.js 20 lub nowszy.</p>
         <div class="command">
           <pre translate="no"><code id="command">git clone https://github.com/konradxmalinowski/StudyLodz.git
 cd StudyLodz
@@ -155,7 +157,7 @@ npm install
 npm run web</code></pre>
           <button type="button" data-copy="command" data-done="Skopiowane" data-failed="Zaznaczone, naciśnij Ctrl+C" aria-live="polite" hidden>Kopiuj polecenia</button>
         </div>
-        <p>Mapa kampusów działa tylko na telefonie i w emulatorze. Zwykłe Expo Go nie wystarczy, potrzebna jest wersja deweloperska. Kroki są <a href="https://github.com/konradxmalinowski/StudyLodz/blob/main/docs/BUILD.md">w instrukcji budowania</a>.</p>
+        <p>Własny plik APK zbudujesz według kroków <a href="https://github.com/konradxmalinowski/StudyLodz/blob/main/docs/BUILD.md">w instrukcji budowania</a>.</p>
       </div>
       <div>
         <h3>Co działa bez internetu</h3>
