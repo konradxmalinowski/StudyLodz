@@ -1,0 +1,55 @@
+name: iOS
+
+on:
+  push:
+    tags: ['v*']
+  pull_request:
+    paths:
+      - 'app/**'
+      - 'assets/**'
+      - 'components/**'
+      - 'constants/**'
+      - 'hooks/**'
+      - 'app.json'
+      - 'package-lock.json'
+      - '.github/workflows/ios.yml'
+      - '.github/scripts/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx expo prebuild --platform ios --no-install
+      - run: pod install
+        working-directory: ios
+      - name: Build for the simulator
+        run: bash .github/scripts/build-ios.sh simulator
+      - name: Open every screen on a simulator
+        run: bash .github/scripts/smoke-test-ios.sh build-ios/simulator/Build/Products/Release-iphonesimulator/*.app
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-screenshots
+          path: screenshots
+      - name: Build the unsigned IPA
+        run: bash .github/scripts/build-ios.sh device
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ipa-unsigned
+          path: StudiujWLodzi-unsigned.ipa
+          if-no-files-found: error
