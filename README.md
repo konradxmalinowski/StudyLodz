@@ -157,8 +157,8 @@ StudiujWLodzi/
 ### Installation
 
 ```bash
-git clone https://github.com/konradxmalinowski/StudiujWLodzi.git
-cd StudiujWLodzi
+git clone https://github.com/konradxmalinowski/StudyLodz.git
+cd StudyLodz
 npm install
 ```
 

@@ -1,0 +1,123 @@
+/* Base tokens follow konrad.malinowski.ct8.pl. The accent and the rounded cards follow the app (constants/theme.ts). */
+:root {
+  color-scheme: light;
+  --bg: #f3f2ec; --surface: #fbfbf8; --ink: #17181a; --muted: #5d5f63; --line: #d7d5cc;
+  --accent: #4e56c0; --accent-ink: #fff; --bad: #c4372c; --good: #12795a;
+  --rent: #d03a60; --food: #1b78b8; --transport: #9a6d00; --fun: #1c8080;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --max: 72rem; --pad: 1.25rem;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font); }
+a { color: inherit; text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+img { display: block; max-width: 100%; height: auto; }
+[hidden] { display: none !important; }
+h1, h2, h3 { line-height: 1.15; letter-spacing: -.02em; margin: 0 0 .75rem; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+h3 { font-size: 1.15rem; }
+p { margin: 0 0 1rem; max-width: 42rem; }
+code { font-family: var(--mono); font-size: .92em; overflow-wrap: anywhere; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+.muted { color: var(--muted); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--surface); padding: .5rem; z-index: 9; }
+
+header.top { border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; min-height: 3.5rem; }
+.name { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; font-weight: 700; letter-spacing: -.01em; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; font-size: .95rem; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+
+section { padding: 3.5rem 0; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+.hero { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 2rem 4rem; align-items: start; padding: 2.75rem 0 3.5rem; border-top: 0; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin: 1.5rem 0 0; }
+.actions a { display: inline-flex; align-items: center; min-height: 48px; }
+.button { padding: 0 1.25rem; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
+.button:hover { background: var(--ink); color: var(--accent-ink); }
+.button:active { transform: translateY(1px); }
+
+/* The app's cost calculator */
+.costs { margin: 0; }
+.costs figcaption { margin-top: .75rem; font-size: .9rem; line-height: 1.45; }
+.sheet { padding: 1.25rem 1.5rem 1.5rem; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.sheet ul { list-style: none; margin: 0; padding: 0; }
+.sheet li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.sheet li b, .total b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sheet li label, .sheet li > span:first-child { font-weight: 600; }
+.sheet small { grid-column: 1 / -1; color: var(--muted); font-size: .9rem; line-height: 1.4; }
+.sheet input { grid-column: 1 / -1; width: 100%; height: 44px; margin: 0; accent-color: var(--c); cursor: pointer; touch-action: pan-y; }
+.live .sheet li { padding: .7rem 0 0; }
+.rent { --c: var(--rent); } .food { --c: var(--food); } .transport { --c: var(--transport); } .fun { --c: var(--fun); }
+.total { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; margin: 1rem 0 .75rem; max-width: none; }
+.total b { font-size: 2rem; line-height: 1.2; letter-spacing: -.02em; }
+.share { display: block; width: 100%; height: 14px; border-radius: 7px; }
+.share rect { fill: var(--c); }
+.sheet button { min-height: 44px; margin: .5rem 0 -.5rem; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; touch-action: manipulation; }
+.sheet button:hover { color: var(--ink); }
+
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem 4rem; align-items: start; }
+.run { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+details { border-bottom: 1px solid var(--line); }
+details:first-child { border-top: 1px solid var(--line); }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 52px; font-weight: 600; list-style: none; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+" / ""; order: 2; width: 1rem; color: var(--accent); font: 700 1.2rem/1 var(--mono); text-align: center; }
+details[open] summary::after { content: "-" / ""; }
+summary:hover { color: var(--accent); }
+summary span { margin-left: auto; color: var(--muted); font-weight: 400; font-size: .95rem; white-space: nowrap; }
+.fields { columns: 2; column-gap: 2rem; list-style: none; margin: 0; padding: 0 0 1.25rem; }
+.fields li { break-inside: avoid; padding: .15rem 0; }
+
+.screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; margin: 1.75rem 0 0; }
+.screens figure { margin: 0; }
+.screens img { width: 100%; border: 1px solid var(--line); border-radius: 16px; }
+.screens figcaption { margin-top: .9rem; }
+
+.grants { list-style: none; margin: 1.5rem 0 1.25rem; padding: 0; }
+.grants li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); gap: .15rem 2rem; padding: .8rem 0; border-bottom: 1px solid var(--line); }
+.grants li:first-child { border-top: 1px solid var(--line); }
+.grants h3, .grants p { margin: 0; font-size: 1rem; line-height: 1.6; letter-spacing: 0; }
+.grants b { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.broke { display: grid; gap: 1.75rem; list-style: none; margin: 1.5rem 0 0; padding: 0; }
+.broke li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0 2rem; }
+.broke h3 { grid-row: span 2; }
+.broke p { position: relative; margin: 0 0 .35rem; padding-left: 1.4rem; }
+.broke p::before { position: absolute; left: 0; font-family: var(--mono); font-weight: 700; }
+.broke .rem::before { content: "-" / ""; color: var(--bad); }
+.broke .add::before { content: "+" / ""; color: var(--good); }
+
+.command { margin: 0 0 1.25rem; border-radius: 12px; background: var(--ink); color: #f3f2ec; overflow: hidden; }
+.command pre { margin: 0; padding: 1rem; font: .9rem/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.command pre code { font-size: 1em; }
+.command button { width: 100%; min-height: 44px; padding: 0 1rem; border: 0; border-top: 1px solid #3a3b40; background: none; color: #bfc4ff; font: 600 .95rem/1 var(--font); text-align: left; cursor: pointer; touch-action: manipulation; }
+.command button:hover { background: #2b2c30; }
+.command :focus-visible { outline-color: #bfc4ff; outline-offset: -3px; }
+
+.policy { max-width: 46rem; padding: 2.75rem 0 3.5rem; border-top: 0; }
+.policy h2 { margin-top: 2rem; font-size: 1.3rem; }
+
+footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; }
+
+@media (max-width: 860px) {
+  .hero, .split, .run { grid-template-columns: minmax(0, 1fr); }
+  .screens { gap: 1.25rem; }
+}
+@media (max-width: 600px) {
+  :root { --pad: 1rem; }
+  nav { gap: 0 1rem; font-size: .9rem; }
+  section { padding: 2.5rem 0; }
+  .hero { padding: 1.5rem 0 2.5rem; }
+  .sheet { padding: .75rem 1rem 1.25rem; }
+  .screens { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .screens figure { max-width: 18rem; margin: 0 auto; }
+  .broke li, .grants li { grid-template-columns: minmax(0, 1fr); }
+  .fields { columns: 1; }
+}

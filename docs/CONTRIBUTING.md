@@ -15,8 +15,8 @@ Thank you for your interest in contributing. Please follow the guidelines below 
 ## Setup
 
 ```sh
-git clone https://github.com/konradxmalinowski/StudiujWLodzi.git
-cd StudiujWLodzi
+git clone https://github.com/konradxmalinowski/StudyLodz.git
+cd StudyLodz
 npm install
 npm start
 ```
