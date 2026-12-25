@@ -31,7 +31,7 @@ export const DISCOUNT_PARTNERS: DiscountPartner[] = [
   {
     name: 'Teatr Wielki w Łodzi',
     category: 'Kultura i sztuka',
-    discount: '50% na bilety — z ważną legitymacją studencką',
+    discount: '50% na bilety z ważną legitymacją studencką',
     address: 'pl. Dąbrowskiego 1, Łódź',
     url: 'https://www.operalodz.com',
   },
@@ -50,7 +50,7 @@ export const DISCOUNT_PARTNERS: DiscountPartner[] = [
     url: 'https://msl.org.pl',
   },
   {
-    name: 'EC1 Łódź – Miasto Kultury',
+    name: 'EC1 Łódź, Miasto Kultury',
     category: 'Kultura i sztuka',
     discount: 'Bilety ulgowe do centrum nauki i sztuki',
     address: 'ul. Targowa 1/3, Łódź',
@@ -75,7 +75,7 @@ export const DISCOUNT_PARTNERS: DiscountPartner[] = [
   {
     name: 'Aquapark Fala',
     category: 'Sport i rekreacja',
-    discount: 'Zniżki na bilety wstępu — okazanie legitymacji',
+    discount: 'Zniżki na bilety wstępu po okazaniu legitymacji',
     address: 'ul. Unii Lubelskiej 4, Łódź',
     url: 'https://aquapark.lodz.pl',
   },
@@ -101,7 +101,7 @@ export const DISCOUNT_PARTNERS: DiscountPartner[] = [
     address: 'Kampus PŁ, ul. Żeromskiego, Łódź',
   },
   {
-    name: 'Dom Studenta — kawiarnie i bufety',
+    name: 'Dom Studenta: kawiarnie i bufety',
     category: 'Gastronomia',
     discount: 'Zniżki na posiłki w bufetach akademickich',
   },
@@ -116,7 +116,7 @@ export const DISCOUNT_PARTNERS: DiscountPartner[] = [
   {
     name: 'Łódź Film Festival',
     category: 'Edukacja i rozwój',
-    discount: 'Akredytacje i bilety studenckie — dla studentów Szkoły Filmowej i innych uczelni',
+    discount: 'Akredytacje i bilety studenckie dla studentów Szkoły Filmowej i innych uczelni',
   },
   {
     name: 'Biblioteka Miejska w Łodzi',
@@ -135,9 +135,9 @@ export const DISCOUNT_PARTNERS: DiscountPartner[] = [
     url: 'https://umed.pl',
   },
   {
-    name: 'Salony fryzjerskie — wybrane',
+    name: 'Salony fryzjerskie (wybrane)',
     category: 'Zdrowie i uroda',
-    discount: 'Do 20% zniżki po okazaniu legitymacji — sprawdź listę partnerów na kartalodzianina.pl',
+    discount: 'Do 20% zniżki po okazaniu legitymacji, lista partnerów na kartalodzianina.pl',
     url: 'https://kartalodzianina.pl',
   },
 ];

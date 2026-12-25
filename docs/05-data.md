@@ -2,7 +2,7 @@
 
 ## Overview
 
-All application data is static TypeScript — hardcoded at build time and bundled with the app binary. There is no network API, database, or CMS. Data updates require a new app release.
+All application data is static TypeScript, hardcoded at build time and bundled with the app binary. There is no network API, database, or CMS. Data updates require a new app release.
 
 ## Data Sources
 
@@ -23,7 +23,7 @@ type University = {
 };
 ```
 
-**`UNIVERSITIES` array** — 6 universities:
+**`UNIVERSITIES` array** - 6 universities:
 
 | University | Type | Fields |
 |---|---|---|
@@ -36,7 +36,7 @@ type University = {
 
 Consumed by: `app/(tabs)/study.tsx` (list view) and `app/modal.tsx` (detail view via `.find()` by `title`).
 
-**Update rule:** Do not change the `University` type shape without updating both consumers. Category names in `type` must remain `'publiczna'` or `'artystyczna'` — the filter in `study.tsx` does a strict comparison.
+**Update rule:** Do not change the `University` type shape without updating both consumers. Category names in `type` must remain `'publiczna'` or `'artystyczna'`, the filter in `study.tsx` does a strict comparison.
 
 ### `constants/discounts.ts`
 
@@ -51,7 +51,7 @@ type DiscountPartner = {
 };
 ```
 
-**`DISCOUNT_CATEGORIES`** — 6 categories:
+**`DISCOUNT_CATEGORIES`** - 6 categories:
 
 | Name | Icon |
 |---|---|
@@ -62,7 +62,7 @@ type DiscountPartner = {
 | Edukacja i rozwoj | `book.fill` |
 | Zdrowie i uroda | `heart.fill` |
 
-**`DISCOUNT_PARTNERS`** — 17 partners distributed across those 6 categories.
+**`DISCOUNT_PARTNERS`** - 17 partners distributed across those 6 categories.
 
 Consumed by: `app/(tabs)/discounts.tsx`. The filter is a strict `p.category === selectedCategory` string match. A partner with a `category` value not in `DISCOUNT_CATEGORIES` will never appear in category-filtered view (it will still appear in the "all" list).
 
@@ -96,28 +96,15 @@ Images used in the app:
 | `lodz4_png.jpg` | Lodz gallery |
 | `lodz5.jpg` | Lodz gallery |
 
-All city gallery photos are stored as optimized JPEG (re-encoded from the original PNG exports to cut install size — see `docs/CHANGELOG.md`); filenames keep their historical `_png`/`_jpg` suffixes as identifiers even though every file is now JPEG-encoded.
+All city gallery photos are stored as optimized JPEG (re-encoded from the original PNG exports to cut install size, see `docs/CHANGELOG.md`); filenames keep their historical `_png`/`_jpg` suffixes as identifiers even though every file is now JPEG-encoded.
 
 All city images are referenced both from `lodz.tsx` (inline `require` statements) and from a key-based map in `modal.tsx` (`IMAGE_SOURCES`) for the full-screen viewer. When adding a new image, both locations must be updated.
 
 ## Campus Map Data
 
-Map pins are hardcoded Leaflet markers in two places:
-1. `components/study-map.tsx` — the non-interactive preview
-2. `app/modal.tsx` (`CAMPUSES_MAP_HTML`) — the full-screen interactive modal
+Pins live in `constants/campuses.ts` (name, address, latitude, longitude). Coordinates come from OpenStreetMap. `constants/campus-map-html.ts` turns the list into the Leaflet page used by the preview and the full-screen map.
 
-Both use identical coordinates. When updating a pin, update both files.
-
-| University | Lat | Lon |
-|---|---|---|
-| Politechnika Lodzka | 51.749 | 19.455 |
-| Uniwersytet Lodzki | 51.773 | 19.468 |
-| Uniwersytet Medyczny | 51.762 | 19.453 |
-| Akademia Sztuk Pieknych | 51.775 | 19.472 |
-| Akademia Muzyczna | 51.769 | 19.464 |
-| Szkola Filmowa | 51.758 | 19.480 |
-
-Map tiles: CARTO Voyager (`basemaps.cartocdn.com`). OSM's own tile server (`tile.openstreetmap.org`) is explicitly not used — it blocks requests from mobile WebViews.
+Map tiles: CARTO Voyager (`basemaps.cartocdn.com`). OSM's own tile server (`tile.openstreetmap.org`) is explicitly not used, it blocks requests from mobile WebViews.
 
 ## AsyncStorage Key
 

@@ -5,7 +5,7 @@
 - All source files use **kebab-case**: `animated-card.tsx`, `use-color-scheme.ts`, `content-container.tsx`
 - Screen files inside `app/(tabs)/` are plain lowercase single-word names: `index.tsx`, `study.tsx`, `costs.tsx`
 - Platform-specific files use the `.ios.tsx` suffix (Metro convention): `icon-symbol.ios.tsx`, `use-color-scheme.web.ts`
-- All component and hook files are `.tsx` or `.ts` — never `.js` or `.jsx`
+- All component and hook files are `.tsx` or `.ts`: never `.js` or `.jsx`
 - Constants files are `.ts` (no JSX)
 
 ## Exported Names
@@ -90,9 +90,9 @@ export default function ScholarshipScreen() { ... }
 
 ## Colors and Theme
 
-- Never hardcode theme colors inline — use `Colors[scheme].xxx` or `useThemeColor()`
+- Never hardcode theme colors inline, use `Colors[scheme].xxx` or `useThemeColor()`
 - Card backgrounds use `lightColor="#f9f9f9" darkColor="#1c1c1e"` as the standard card surface
-- Tint color is `#4E56C0` (indigo) — same for light and dark mode (`Colors.light.tint === Colors.dark.tint`)
+- Tint color is `#4E56C0` (indigo), same for light and dark mode (`Colors.light.tint === Colors.dark.tint`)
 - Category-specific accent colors (e.g., cost categories, home section cards) are defined as data properties on their respective data objects, not in `constants/theme.ts`
 
 ## Haptics
@@ -104,16 +104,16 @@ All meaningful user interactions trigger haptics:
 
 ## Animations
 
-- All entrance animations use `AnimatedCard` — do not build custom entrance animations for individual screen sections
+- All entrance animations use `AnimatedCard`: do not build custom entrance animations for individual screen sections
 - Animation delays in a screen should be `0, 100, 200, 300 ms` (one per major section)
 - Use `withSpring` for interactive feedback (press scale), `withTiming` for entrance animations
 
 ## Data Integrity Rules
 
-- `constants/universities.ts` — `type` must be `'publiczna'` or `'artystyczna'`; do not change the `University` type shape without updating `study.tsx` and `modal.tsx`
-- `constants/discounts.ts` — `category` in `DISCOUNT_PARTNERS` must exactly match a `name` in `DISCOUNT_CATEGORIES`; the filter uses strict string equality
-- Campus map pins — any pin update must be applied in both `components/study-map.tsx` AND `app/modal.tsx` (`CAMPUSES_MAP_HTML`)
-- `components/ui/icon-symbol.tsx` — every SF Symbol name used anywhere in the codebase must have an entry in `MAPPING`; missing entries crash on Android/web
+- `constants/universities.ts`: `type` must be `'publiczna'` or `'artystyczna'`; do not change the `University` type shape without updating `study.tsx` and `modal.tsx`
+- `constants/discounts.ts`: `category` in `DISCOUNT_PARTNERS` must exactly match a `name` in `DISCOUNT_CATEGORIES`; the filter uses strict string equality
+- Campus map pins live only in `constants/campuses.ts`
+- `components/ui/icon-symbol.tsx`: every SF Symbol name used anywhere in the codebase must have an entry in `MAPPING`; missing entries crash on Android/web
 
 ## No-console Rule
 

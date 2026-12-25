@@ -17,7 +17,7 @@ Expo launches Metro bundler and opens the dev tools in the browser.
 | `npm run android` | `expo start --android` | Open on Android emulator |
 | `npm run web` | `expo start --web` | Open in web browser |
 | `npm run lint` | `expo lint` | Run ESLint across the project |
-| `npm run reset-project` | `node ./scripts/reset-project.js` | Reset Expo project cache and state |
+| `npm run typecheck` | `tsc --noEmit` | TypeScript in strict mode |
 
 ## Linting
 
@@ -29,11 +29,11 @@ npm run lint
 npx expo lint
 ```
 
-All lint errors must be fixed before opening a PR. There is no pre-commit hook configured — enforce manually.
+All lint errors must be fixed before opening a PR. A Husky hook runs the linter before every commit.
 
 Key lint rules in effect (from `eslint-config-expo`):
-- `react-hooks/exhaustive-deps` — all `useEffect` / `useCallback` / `useMemo` deps must be complete
-- `react-hooks/rules-of-hooks` — hooks must follow the rules of hooks
+- `react-hooks/exhaustive-deps`: all `useEffect` / `useCallback` / `useMemo` deps must be complete
+- `react-hooks/rules-of-hooks`: hooks must follow the rules of hooks
 - No `console.log` / `console.warn` / `console.error` in production paths
 - No unused imports
 
@@ -57,7 +57,7 @@ There are no automated tests in this project. `package.json` has no `test` scrip
 1. Pull latest from `main` before starting
 2. Create a feature branch from `main`
 3. Run `npm start` and verify changes on at least two targets
-4. Run `npm run lint` — fix all errors
+4. Run `npm run lint`: fix all errors
 5. Commit with a Conventional Commit message
 6. Open a PR against `main`
 
@@ -91,20 +91,18 @@ Edit `constants/universities.ts`. Follow the `University` type exactly. The `typ
 Edit `constants/discounts.ts`. The `category` field must exactly match one of the strings in `DISCOUNT_CATEGORIES`.
 
 ### Updating the campus map
-Pins are in two files — update both:
-- `components/study-map.tsx` (preview)
-- `app/modal.tsx` → `CAMPUSES_MAP_HTML` constant (interactive modal)
+Edit `constants/campuses.ts`. Both maps read it, and a test checks that every university has a pin inside Łódź.
 
 ## Common Pitfalls
 
-**`flex: 1` in tablet two-column grids** — Use `flexBasis: '48%'` instead. `flex: 1` does not participate correctly in wrapping flex containers with nested padding.
+**`flex: 1` in tablet two-column grids** - Use `flexBasis: '48%'` instead. `flex: 1` does not participate correctly in wrapping flex containers with nested padding.
 
-**Missing icon mapping** — Any SF Symbol name without an entry in `MAPPING` in `icon-symbol.tsx` will render as `undefined` on Android and web, causing a crash.
+**Missing icon mapping** - Any SF Symbol name without an entry in `MAPPING` in `icon-symbol.tsx` will render as `undefined` on Android and web, causing a crash.
 
-**`LayoutAnimation` call order** — Call `LayoutAnimation.configureNext()` before the `setState` call that triggers the layout change, not after.
+**`LayoutAnimation` call order** - Call `LayoutAnimation.configureNext()` before the `setState` call that triggers the layout change, not after.
 
-**PieChart width** — The chart width must subtract all container padding: `screenWidth - padding * 2 - 32` (the 32 accounts for `AnimatedCard`'s 16 px padding on each side).
+**PieChart width** - The chart width must subtract all container padding: `screenWidth - padding * 2 - 32` (the 32 accounts for `AnimatedCard`'s 16 px padding on each side).
 
-**WebView in ScrollView** — Never put an interactive WebView directly inside a ScrollView. Use the `pointerEvents="none"` + overlay button pattern from `StudyMap`.
+**WebView in ScrollView** - Never put an interactive WebView directly inside a ScrollView. Use the `pointerEvents="none"` + overlay button pattern from `StudyMap`.
 
-**Theme flash on startup** — `app/_layout.tsx` returns `null` until `loadOverride()` resolves. Do not render anything before `appIsReady` is true.
+**Theme flash on startup**, `app/_layout.tsx` returns `null` until `loadOverride()` resolves. Do not render anything before `appIsReady` is true.

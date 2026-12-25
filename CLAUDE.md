@@ -1,8 +1,8 @@
-# CLAUDE.md — StudiujWLodzi
+# CLAUDE.md: StudiujWLodzi
 
 ## Purpose
 
-StudiujWLodzi is a Polish-language mobile app for students in Lodz, Poland. It aggregates static university data, city guide content, scholarship listings, a cost-of-living calculator, and a student-discount database into a single offline-capable app. There is no backend, no API, and no database — all content is TypeScript constants shipped with the binary.
+StudiujWLodzi is a Polish-language mobile app for students in Lodz, Poland. It aggregates static university data, city guide content, scholarship listings, a cost-of-living calculator, and a student-discount database into a single offline-capable app. There is no backend, no API, and no database, all content is TypeScript constants shipped with the binary.
 
 Platforms: iOS, Android, Web (static export).
 
@@ -30,8 +30,8 @@ The app is a pure client. No network requests are made at runtime except for Lea
 ```
 app/_layout.tsx          Root: loads theme from AsyncStorage, hides splash, wraps in Stack
 app/(tabs)/_layout.tsx   Bottom tab bar: 6 tabs, animated icons, ThemeToggle header button
-app/(tabs)/*.tsx          6 screen files — each self-contained with local state
-app/modal.tsx            Shared modal — 3 modes selected by URL params:
+app/(tabs)/*.tsx          6 screen files, each self-contained with local state
+app/modal.tsx            Shared modal - 3 modes selected by URL params:
                            ?university=X  → field-of-study list
                            ?image=X       → full-screen image viewer
                            ?map=campuses  → interactive Leaflet map
@@ -81,10 +81,10 @@ All files are kebab-case: `animated-card.tsx`, `use-color-scheme.ts`. Platform v
   darkColor="#1c1c1e"
 >
 ```
-`borderRadius: 16`, `padding: 16–24`, shadow with `elevation: 2–5`.
+`borderRadius: 16`, `padding: 16-24`, shadow with `elevation: 2-5`.
 
 ### Tablet grid layout (critical)
-Use `flexBasis: '48%'` for two-column grid items — never `flex: 1` or pixel widths. Pixel widths overflow due to nested container padding. `flex: 1` fails in wrapping flex containers.
+Use `flexBasis: '48%'` for two-column grid items, never `flex: 1` or pixel widths. Pixel widths overflow due to nested container padding. `flex: 1` fails in wrapping flex containers.
 
 ### Animations
 All screen content uses `AnimatedCard` with staggered `delay` values (0, 100, 200, 300 ms). Do not create custom entrance animations for individual screen sections.
@@ -98,7 +98,7 @@ Every SF Symbol name used anywhere must have an entry in `MAPPING` in `component
 ### Data invariants
 - `constants/universities.ts`: `type` must be `'publiczna'` or `'artystyczna'`
 - `constants/discounts.ts`: `category` must exactly match a `name` in `DISCOUNT_CATEGORIES`
-- Campus map pins: update both `components/study-map.tsx` AND `app/modal.tsx` (`CAMPUSES_MAP_HTML`)
+- Campus map pins: `constants/campuses.ts` only
 
 ### No console
 No `console.log/warn/error` in production code paths.
@@ -106,20 +106,20 @@ No `console.log/warn/error` in production code paths.
 ## AI Agent Guidelines
 
 ### Before making any change
-1. Read the relevant screen file fully — understand what data it uses and what state it manages
+1. Read the relevant screen file fully, understand what data it uses and what state it manages
 2. Check `constants/theme.ts` before adding any color value
 3. Check `components/ui/icon-symbol.tsx` before using any SF Symbol name
 4. Read `docs/10-conventions.md` if unsure about naming or structure
 
 ### What NOT to do
-- Do not add global state management (Context, Redux, Zustand) — local state is intentional
-- Do not add network fetch calls — this is a static-data app
+- Do not add global state management (Context, Redux, Zustand), local state is intentional
+- Do not add network fetch calls, this is a static-data app
 - Do not use `flex: 1` in two-column grid items on tablet layouts
-- Do not use OSM tile server (`tile.openstreetmap.org`) — use CARTO (`basemaps.cartocdn.com`)
-- Do not put an interactive WebView directly inside a ScrollView — use the `pointerEvents="none"` + overlay button pattern
-- Do not hardcode colors inline — use `Colors[scheme]` or `useThemeColor()`
-- Do not use relative `../../` import paths — use `@/`
-- Do not modify `dist/` contents manually — regenerate with `npx expo export --platform web`
+- Do not use OSM tile server (`tile.openstreetmap.org`), use CARTO (`basemaps.cartocdn.com`)
+- Do not put an interactive WebView directly inside a ScrollView, use the `pointerEvents="none"` + overlay button pattern
+- Do not hardcode colors inline, use `Colors[scheme]` or `useThemeColor()`
+- Do not use relative `../../` import paths, use `@/`
+- Do not modify `dist/` contents manually, regenerate with `npx expo export --platform web`
 - Do not add `console.log` in production paths
 
 ### How to safely add a new feature
@@ -129,15 +129,15 @@ No `console.log/warn/error` in production code paths.
 4. Use `ContentContainer` as the top-level container for any new tab screen
 5. Test responsive behavior: phone (< 768 px) and tablet (>= 768 px)
 6. Test both light and dark mode
-7. Run `npm run lint` — zero errors required
+7. Run `npm run lint`: zero errors required
 
 ### Critical files requiring extra care
 | File | Why |
 |---|---|
 | `components/ui/icon-symbol.tsx` | Missing entries crash Android/web |
-| `hooks/use-color-scheme.ts` | Module-level state — order of operations matters for startup |
-| `app/_layout.tsx` | Theme and splash screen init — changes here affect every screen |
-| `app/modal.tsx` | Three distinct modes in one file — test all three after any change |
+| `hooks/use-color-scheme.ts` | Module-level state - order of operations matters for startup |
+| `app/_layout.tsx` | Theme and splash screen init - changes here affect every screen |
+| `app/modal.tsx` | Three distinct modes in one file - test all three after any change |
 | `constants/universities.ts` | Type shape is shared; changing it breaks `study.tsx` and `modal.tsx` |
 | `constants/discounts.ts` | Category names are compared with strict equality in `discounts.tsx` |
 
@@ -162,4 +162,3 @@ Always: `Math.min(screenWidth - padding * 2 - 32, 860)`. The 32 px accounts for 
 `eas.json` `submit.production` is currently `{}`. Before store submission, add `appleId`/`ascAppId` (iOS) and `serviceAccountKeyPath`/`track` (Android). See `docs/BUILD.md`.
 
 ### Two unused components
-`components/presentation-hero.tsx` and `components/animated-category-item.tsx` are not used by any current screen. They are dead code.

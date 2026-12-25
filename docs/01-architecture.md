@@ -2,7 +2,7 @@
 
 ## System Architecture
 
-StudiujWLodzi is a purely client-side mobile application with no backend, no API calls, and no database. All content is hardcoded in TypeScript constants files and shipped with the binary. The only network traffic at runtime is the Leaflet tile CDN (`basemaps.cartocdn.com`) loaded inside a WebView — the app is otherwise fully offline.
+StudiujWLodzi is a purely client-side mobile application with no backend, no API calls, and no database. All content is hardcoded in TypeScript constants files and shipped with the binary. The only network traffic at runtime is the Leaflet tile CDN (`basemaps.cartocdn.com`) loaded inside a WebView, the app is otherwise fully offline.
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
@@ -18,7 +18,7 @@ StudiujWLodzi is a purely client-side mobile application with no backend, no API
 │       │       ├── costs.tsx       Cost calculator            │
 │       │       └── discounts.tsx   Student discounts          │
 │       │                                                      │
-│       └── modal.tsx  (shared modal — 3 modes via params)     │
+│       └── modal.tsx  (shared modal - 3 modes via params)     │
 │                                                              │
 │  components/          Reusable UI primitives                 │
 │  constants/           Static data (universities, discounts)  │
@@ -70,7 +70,7 @@ router.push('/modal?map=campuses')
 modal.tsx renders full-screen WebView
          │  fetches at runtime (requires network)
          ▼
-CARTO CDN (basemaps.cartocdn.com) — OSM-derived map tiles
+CARTO CDN (basemaps.cartocdn.com) - OSM-derived map tiles
 ```
 
 ## Key Architectural Decisions
@@ -88,7 +88,7 @@ Expo Router v6 maps the `app/` directory directly to routes. A single `app/modal
 React Native has no built-in tile-map renderer. `react-native-webview` with Leaflet inlined as an HTML string avoids the complexity of native map SDKs while keeping the bundle self-contained (the JS/CSS is loaded from unpkg CDN at runtime, not bundled). CARTO Voyager tiles replace OSM's own tile server, which blocks requests from mobile WebViews.
 
 ### Gesture isolation for the map preview
-When a WebView is nested inside a ScrollView, the parent intercepts touch events. The preview resolves this by rendering the WebView behind a `pointerEvents="none"` wrapper, then overlaying a Pressable button that navigates to the full-screen modal — where the WebView is the only scrollable surface.
+When a WebView is nested inside a ScrollView, the parent intercepts touch events. The preview resolves this by rendering the WebView behind a `pointerEvents="none"` wrapper, then overlaying a Pressable button that navigates to the full-screen modal, where the WebView is the only scrollable surface.
 
 ### Tablet layout via flexBasis, not pixel widths
 Two-column grids use `flexBasis: '48%'` rather than calculated pixel widths. Pixel widths fail to account for nested container padding (AnimatedCard adds 16 px per side on top of ContentContainer's horizontal padding), causing overflow on tablet. `flexBasis` percentages compute against the flex container, which already accounts for all padding.

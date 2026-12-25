@@ -106,7 +106,7 @@ export default function DiscountsScreen() {
               {selectedCategory ?? 'Wszystkie zniżki'}
             </ThemedText>
             <ThemedText style={styles.hint}>
-              {visiblePartners.length} {visiblePartners.length === 1 ? 'partner' : 'partnerów'} — dane orientacyjne, zweryfikuj na kartalodzianina.pl
+              {visiblePartners.length} {visiblePartners.length === 1 ? 'partner' : 'partnerów'}, dane orientacyjne, sprawdź na kartalodzianina.pl
             </ThemedText>
             <View style={[styles.partnersGrid, isTablet && styles.partnersGridTablet]}>
               {visiblePartners.map((partner) => (

@@ -1,6 +1,6 @@
-# Build — od zera do gotowej aplikacji w sklepie
+# Build: od zera do gotowej aplikacji w sklepie
 
-Kompletny przewodnik po buildowaniu **StudiujWŁodzi** na iOS i Android — od instalacji narzędzi do gotowego `.ipa` / `.aab` w App Store i Google Play.
+Kompletny przewodnik po buildowaniu **StudiujWŁodzi** na iOS i Android, od instalacji narzędzi do gotowego `.ipa` / `.aab` w App Store i Google Play.
 
 ---
 
@@ -15,7 +15,7 @@ Kompletny przewodnik po buildowaniu **StudiujWŁodzi** na iOS i Android — od i
 | Apple Developer Program | $99/rok | build i submit na iOS |
 | Google Play Console | $25 jednorazowo | submit na Android |
 
-> Cloud build (**EAS Build**) oznacza, że nie potrzebujesz lokalnie Xcode ani Android Studio — build działa na serwerach Expo.
+> Cloud build (**EAS Build**) oznacza, że nie potrzebujesz lokalnie Xcode ani Android Studio, build działa na serwerach Expo.
 
 ---
 
@@ -70,9 +70,9 @@ eas whoami
 
 ### 4.1 Wymagania iOS
 
-- Aktywne konto w **Apple Developer Program** — [developer.apple.com](https://developer.apple.com) ($99/rok)
+- Aktywne konto w **Apple Developer Program**: [developer.apple.com](https://developer.apple.com) ($99/rok)
 - Apple ID z włączoną weryfikacją dwuetapową (2FA)
-- Aplikacja **nie musi** być stworzona w App Store Connect przed buildem — EAS może ją stworzyć automatycznie
+- Aplikacja **nie musi** być stworzona w App Store Connect przed buildem - EAS może ją stworzyć automatycznie
 
 ### 4.2 Uruchom build
 
@@ -82,21 +82,21 @@ eas build --platform ios --profile production
 
 Przy pierwszym buildzie EAS przeprowadzi cię przez konfigurację Apple:
 
-**Pytanie 1 — logowanie do Apple**
+**Pytanie 1, logowanie do Apple**
 ```
 How would you like to authenticate with Apple?
 > Apple ID (username/password)
 ```
 Podaj swój Apple ID. Jeśli masz 2FA (wymagane przez Apple), zostaniesz poproszony o kod z iPhone.
 
-**Pytanie 2 — certyfikaty**
+**Pytanie 2, certyfikaty**
 ```
 Distribution Certificate: no existing certificates found
 > Generate a new Apple Distribution Certificate
 ```
-Wybierz generowanie nowego — EAS automatycznie tworzy certyfikat i przechowuje go w chmurze.
+Wybierz generowanie nowego - EAS automatycznie tworzy certyfikat i przechowuje go w chmurze.
 
-**Pytanie 3 — provisioning profile**
+**Pytanie 3, provisioning profile**
 ```
 Provisioning Profile: no existing profiles found
 > Generate a new profile
@@ -109,19 +109,19 @@ Po akceptacji build startuje w chmurze. Otrzymasz link do śledzenia postępu:
 Build details: https://expo.dev/accounts/konradxmalinowski/projects/StudiujWLodzi/builds/...
 ```
 
-**Czas budowania: ok. 15–25 minut.**
+**Czas budowania: ok. 15-25 minut.**
 
 Po zakończeniu EAS wyświetli link do pobrania pliku `.ipa`.
 
 ### 4.3 Ponowne buildy
 
-Przy kolejnych buildach certyfikaty są już zapisane — wystarczy:
+Przy kolejnych buildach certyfikaty są już zapisane, wystarczy:
 
 ```bash
 eas build --platform ios --profile production
 ```
 
-Nie będzie pytań o Apple — build wystartuje od razu.
+Nie będzie pytań o Apple, build wystartuje od razu.
 
 ---
 
@@ -137,7 +137,7 @@ Nie będzie pytań o Apple — build wystartuje od razu.
    - **Primary Language:** Polish
    - **Bundle ID:** `com.konradxmalinowski.StudiujWLodzi`
    - **SKU:** dowolny unikalny ciąg, np. `studiujwlodzi2024`
-4. Zapisz — aplikacja jest teraz widoczna w App Store Connect
+4. Zapisz, aplikacja jest teraz widoczna w App Store Connect
 
 ### 5.2 Wyślij build do App Store Connect
 
@@ -145,7 +145,7 @@ Nie będzie pytań o Apple — build wystartuje od razu.
 eas submit --platform ios --latest
 ```
 
-EAS zapyta o metodę uwierzytelniania. Zalecana metoda — **klucz API App Store Connect (ASC API Key)**:
+EAS zapyta o metodę uwierzytelniania. Zalecana metoda, **klucz API App Store Connect (ASC API Key)**:
 
 **Jak wygenerować klucz ASC API Key:**
 1. App Store Connect → Users and Access → Integrations → App Store Connect API
@@ -161,12 +161,12 @@ Issuer ID:  xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
 Key file:   /ścieżka/do/AuthKey_XXXXXXXXXX.p8
 ```
 
-Submit zajmuje 1–2 minuty. Build trafi do **TestFlight** automatycznie.
+Submit zajmuje 1-2 minuty. Build trafi do **TestFlight** automatycznie.
 
 ### 5.3 Publikacja w App Store
 
 W App Store Connect:
-1. Wejdź w swoją aplikację → **TestFlight** — sprawdź czy build jest widoczny
+1. Wejdź w swoją aplikację → **TestFlight**: sprawdź czy build jest widoczny
 2. Przejdź do zakładki **App Store → + Version → 1.0.0**
 3. Uzupełnij metadane:
    - Screenshots (wymagane: 6.7" iPhone, 12.9" iPad)
@@ -175,7 +175,7 @@ W App Store Connect:
 4. W sekcji **Build** kliknij **+** i wybierz przesłany build
 5. Kliknij **Submit for Review**
 
-Czas recenzji Apple: **1–3 dni robocze**.
+Czas recenzji Apple: **1-3 dni robocze**.
 
 ---
 
@@ -187,7 +187,7 @@ Czas recenzji Apple: **1–3 dni robocze**.
 eas build --platform android --profile production
 ```
 
-Android nie wymaga interaktywnego logowania do Google — EAS automatycznie generuje klucz podpisywania (keystore) i przechowuje go w chmurze.
+Android nie wymaga interaktywnego logowania do Google - EAS automatycznie generuje klucz podpisywania (keystore) i przechowuje go w chmurze.
 
 Przy pierwszym buildzie zobaczysz:
 ```
@@ -196,9 +196,9 @@ Keystore: no existing keystore found
 ```
 Wybierz generowanie. EAS stworzy i zaszyfruje keystore na swoich serwerach.
 
-**Czas budowania: ok. 10–20 minut.**
+**Czas budowania: ok. 10-20 minut.**
 
-Otrzymasz plik `.aab` (Android App Bundle) — format wymagany przez Google Play.
+Otrzymasz plik `.aab` (Android App Bundle), format wymagany przez Google Play.
 
 ### 6.2 Ponowne buildy
 
@@ -206,7 +206,7 @@ Otrzymasz plik `.aab` (Android App Bundle) — format wymagany przez Google Play
 eas build --platform android --profile production
 ```
 
-Keystore jest zapisany — build wystartuje bez pytań.
+Keystore jest zapisany, build wystartuje bez pytań.
 
 ---
 
@@ -277,9 +277,9 @@ Uruchamia równolegle buildy iOS i Android. Oba ukończone mniej więcej w tym s
 
 ---
 
-## 9. APK na własny telefon — bez Google Play
+## 9. APK na własny telefon: bez Google Play
 
-Jeśli chcesz zainstalować aplikację **tylko na swoim Androidzie** bez żadnych sklepów, kont Google Play ani publikacji — użyj profilu `preview`. Tworzy on plik `.apk` do bezpośredniej instalacji (sideloading).
+Jeśli chcesz zainstalować aplikację **tylko na swoim Androidzie** bez żadnych sklepów, kont Google Play ani publikacji, użyj profilu `preview`. Tworzy on plik `.apk` do bezpośredniej instalacji (sideloading).
 
 Profil jest już skonfigurowany w `eas.json`:
 
@@ -298,9 +298,9 @@ Profil jest już skonfigurowany w `eas.json`:
 eas build --platform android --profile preview
 ```
 
-Nie wymaga konta Google Play. EAS używa tego samego keystor'a co production — build jest w pełni podpisany.
+Nie wymaga konta Google Play. EAS używa tego samego keystor'a co production, build jest w pełni podpisany.
 
-**Czas: ok. 10–20 minut** (free tier ma kolejkę).
+**Czas: ok. 10-20 minut** (free tier ma kolejkę).
 
 Po ukończeniu dostaniesz link, np.:
 ```
@@ -309,7 +309,7 @@ https://expo.dev/accounts/konradxmalinowski/projects/StudiujWLodzi/builds/xxxx
 
 ### 9.2 Pobierz APK
 
-Na stronie buildu kliknij **Download** — pobierz plik `application-preview.apk`.
+Na stronie buildu kliknij **Download**, pobierz plik `application-preview.apk`.
 
 Możesz też od razu pobrać link do APK z terminala:
 
@@ -319,12 +319,12 @@ eas build:list --platform android --limit 1
 
 ### 9.3 Zainstaluj na telefonie
 
-**Metoda A — przez kabel USB:**
+**Metoda A, przez kabel USB:**
 1. Podłącz telefon do komputera
 2. Skopiuj `.apk` na telefon (przeciągnij do folderu `Download`)
 3. Na telefonie otwórz Menadżer plików → znajdź plik → dotknij
 
-**Metoda B — bezprzewodowo:**
+**Metoda B, bezprzewodowo:**
 1. Prześlij `.apk` na telefon przez Google Drive / WhatsApp / email
 2. Otwórz plik na telefonie
 
@@ -337,11 +337,11 @@ Dotknij `.apk` → **Zainstaluj** → **Otwórz**.
 
 ### 9.4 Aktualizacja APK
 
-Żeby zainstalować nową wersję, wystarczy zrobić nowy build i zainstalować nowy `.apk` na tym samym telefonie — Android nadpisze starą wersję zachowując dane aplikacji (keystore jest ten sam).
+Żeby zainstalować nową wersję, wystarczy zrobić nowy build i zainstalować nowy `.apk` na tym samym telefonie - Android nadpisze starą wersję zachowując dane aplikacji (keystore jest ten sam).
 
 ---
 
-## 10. Profile buildów — podsumowanie
+## 10. Profile buildów: podsumowanie
 
 | Profil | Platform | Format | Do czego |
 |---|---|---|---|
@@ -382,13 +382,13 @@ eas submit --platform all --latest
 ## 13. Rozwiązywanie problemów
 
 **`Distribution Certificate is not validated for non-interactive builds`**
-Uruchom bez flagi `--non-interactive` — EAS musi interaktywnie potwierdzić certyfikat Apple.
+Uruchom bez flagi `--non-interactive` - EAS musi interaktywnie potwierdzić certyfikat Apple.
 
 **`No remote versions are configured`**
-Normalny komunikat przy pierwszym buildzie — EAS zainicjuje `buildNumber` z wartości w `app.json`.
+Normalny komunikat przy pierwszym buildzie - EAS zainicjuje `buildNumber` z wartości w `app.json`.
 
 **`app.json is missing ios.infoPlist.ITSAppUsesNonExemptEncryption`**
-Już naprawione — plik zawiera `"ITSAppUsesNonExemptEncryption": false`.
+Już naprawione, plik zawiera `"ITSAppUsesNonExemptEncryption": false`.
 
 **Build zakończył się błędem TypeScript / lint**
 ```bash
@@ -396,7 +396,7 @@ npx expo lint       # sprawdź błędy ESLint
 ```
 Napraw błędy, zrób commit i push, potem uruchom build ponownie.
 
-**`eas submit` — brak aplikacji w App Store Connect**
+**`eas submit`, brak aplikacji w App Store Connect**
 Utwórz aplikację ręcznie w App Store Connect zanim uruchomisz submit (patrz sekcja 5.1).
 
 ---

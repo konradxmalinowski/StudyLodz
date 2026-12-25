@@ -54,7 +54,7 @@ export default function StudyScreen() {
           <ThemedView style={styles.screenHeader}>
             <ThemedText type="title">Uczelnie w Łodzi</ThemedText>
             <ThemedText type="subtitleParagraph">
-              19 uczelni, ponad 75 tysięcy studentów — znajdź kierunek i miejsce dla siebie.
+              19 uczelni, ponad 75 tysięcy studentów. Znajdź swój kierunek.
             </ThemedText>
           </ThemedView>
         </AnimatedCard>
