@@ -9,8 +9,10 @@ First release with a downloadable Android APK.
 - New app icon and splash screen in place of the Expo template
 - Campus map: pins were up to about 2 km off, now they come from OpenStreetMap; the preview and the full map share one list
 - The map says it needs internet when there is none, and works in the browser build
+- Map moved from Leaflet with CARTO tiles, which now require an API key, to MapLibre with OpenFreeMap
+- Cost chart shows full category names instead of cut-off ones
 - Home heading is no longer cut off on phones
-- Seven dead partner links fixed or removed
+- Six dead partner links replaced and one removed
 - Dependencies aligned with Expo SDK 54; the previous mix did not pass `expo-doctor`
 - Unused permissions and unused template components removed
 - Android build and emulator smoke test on every pull request that touches the app

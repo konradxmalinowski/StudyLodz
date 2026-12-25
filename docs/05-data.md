@@ -102,9 +102,9 @@ All city images are referenced both from `lodz.tsx` (inline `require` statements
 
 ## Campus Map Data
 
-Pins live in `constants/campuses.ts` (name, address, latitude, longitude). Coordinates come from OpenStreetMap. `constants/campus-map-html.ts` turns the list into the Leaflet page used by the preview and the full-screen map.
+Pins live in `constants/campuses.ts` (name, address, latitude, longitude). Coordinates come from OpenStreetMap. `constants/campus-map-html.ts` turns the list into the MapLibre page used by the preview and the full-screen map.
 
-Map tiles: CARTO Voyager (`basemaps.cartocdn.com`). OSM's own tile server (`tile.openstreetmap.org`) is explicitly not used, it blocks requests from mobile WebViews.
+Map tiles: OpenFreeMap (`tiles.openfreemap.org`). OSM's own tile server (`tile.openstreetmap.org`) is explicitly not used, it blocks requests from mobile WebViews.
 
 ## AsyncStorage Key
 

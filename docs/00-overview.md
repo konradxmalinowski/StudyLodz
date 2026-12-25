@@ -19,7 +19,7 @@ Students relocating to Lodz face fragmented information spread across dozens of 
 - **Home screen**: animated navigation hub with quick-access cards linking to the main sections
 - **University guide** (`/study`), searchable and filterable list of 6 Lodz universities; tap any entry to open a detail modal with fields of study
 - **About Lodz** (`/lodz`), horizontal photo gallery, city highlights, student life section, neighborhood guide, campus map preview, and thematic long-read cards
-- **Campus map**: non-interactive inline preview (Leaflet + CARTO tiles via WebView); "Otwórz mape" opens a full-screen interactive modal
+- **Campus map**: non-interactive inline preview (MapLibre + OpenFreeMap tiles via WebView); "Otwórz mape" opens a full-screen interactive modal
 - **Scholarships and student life** (`/scholarship`), four national scholarship types with approximate amounts and gov.pl deep-links; student life highlights
 - **Cost-of-living calculator** (`/costs`), adjustable sliders for four spending categories; live pie chart; reset-to-defaults button
 - **Student discounts** (`/discounts`) - 17 curated partners across 6 categories (Karta Lodzianina / Mlodzi w Lodzi); horizontal category-chip filter

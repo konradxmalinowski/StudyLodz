@@ -12,7 +12,7 @@ adb shell settings put system screen_off_timeout 1800000
 
 for screen in '' study lodz scholarship costs discounts 'modal?map=campuses'; do
   adb shell am start -W -a android.intent.action.VIEW -d "'studiujwlodzi:///$screen'" "$package"
-  sleep 8
+  case "$screen" in modal*) sleep 25 ;; *) sleep 8 ;; esac
   name="${screen:-home}"
   adb exec-out screencap -p > "screenshots/${name%%\?*}.png"
   if ! adb shell pidof "$package" > /dev/null; then

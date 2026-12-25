@@ -122,4 +122,4 @@ git push
 - Submit a new build with the fix and request **expedited review** (Apple typically approves expedited requests within 24-48h for clear regressions)
 - If the issue is severe enough to warrant pulling the app, temporarily unpublish it from App Store Connect / Play Console while the fix is prepared
 
-There is currently no remote feature-flag/kill-switch mechanism in the app (out of scope at this project's size, see CLAUDE.md's "no global state management" convention), so a broken native release cannot be mitigated without shipping a new build.
+There is currently no remote feature-flag/kill-switch mechanism in the app (out of scope at this project's size), so a broken native release cannot be mitigated without shipping a new build.

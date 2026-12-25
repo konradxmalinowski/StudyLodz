@@ -29,7 +29,7 @@ Authoritative national registry: https://polon.nauka.gov.pl (MEiN, updated each 
 
 ## campus map pins: `components/study-map.tsx`
 
-**Current state:** All 6 universities are pinned. The inline preview uses CARTO Voyager tiles (`basemaps.cartocdn.com`); tapping "Otwórz mapę" opens an identical full-screen interactive map in `app/modal.tsx`. OSM's own tile servers (`tile.openstreetmap.org`) were replaced because they block requests from mobile WebViews.
+**Current state:** All 6 universities are pinned. The inline preview uses OpenFreeMap tiles (`tiles.openfreemap.org`); tapping "Otwórz mapę" opens an identical full-screen interactive map in `app/modal.tsx`. OSM's own tile servers (`tile.openstreetmap.org`) were replaced because they block requests from mobile WebViews.
 
 **Coordinates used:**
 

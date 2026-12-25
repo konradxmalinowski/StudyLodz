@@ -53,7 +53,7 @@ npx expo run:ios             # simulator
 
 ## How it is built
 
-React Native 0.81, Expo SDK 54, Expo Router, TypeScript, Reanimated 4. The map is Leaflet with CARTO tiles inside a
+React Native 0.81, Expo SDK 54, Expo Router, TypeScript, Reanimated 4. The map is MapLibre with OpenFreeMap tiles inside a
 WebView.
 
 ```
@@ -76,4 +76,4 @@ go through [SECURITY.md](SECURITY.md).
 ## License
 
 The code is [MIT](LICENSE). The photos of Łódź in `assets/images` are not covered by it: do not reuse them outside
-this project. Map data © OpenStreetMap contributors, tiles © CARTO.
+this project. Map data © OpenStreetMap contributors, tiles © OpenMapTiles, served by OpenFreeMap.

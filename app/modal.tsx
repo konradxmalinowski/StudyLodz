@@ -1,4 +1,4 @@
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { AnimatedCard } from '@/components/animated-card';
@@ -34,6 +34,7 @@ export default function ModalScreen() {
   if (params.map === 'campuses') {
     return (
       <View style={{ flex: 1 }}>
+        <Stack.Screen options={{ title: 'Mapa kampusów' }} />
         <HtmlView html={CAMPUSES_MAP_HTML} title="Mapa kampusów w Łodzi" />
       </View>
     );

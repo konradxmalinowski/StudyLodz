@@ -72,7 +72,7 @@ One screen handles three distinct presentations via URL params:
 
 | Param | Renders |
 |---|---|
-| `params.map === 'campuses'` | Full-screen `WebView` with interactive Leaflet map |
+| `params.map === 'campuses'` | Full-screen `WebView` with interactive MapLibre map |
 | `params.image` | Full-screen image viewer (dark background, tappable to go back) |
 | `params.university` | Scrollable list of fields of study for the specified university |
 
@@ -87,7 +87,7 @@ Wraps any content in a fade-in (opacity 0 → 1) + slide-up (translateY 20 → 0
 A layout wrapper that constrains content width to 900 px on tablets and centers it with `alignSelf: 'center'`. All tab screens (except Home) use this as their top-level container. The horizontal padding (24 px phone / 48 px tablet) is applied here, do not apply it again to child cards.
 
 ### `StudyMap`
-Renders a non-interactive preview of the campus map (200 px tall WebView with `pointerEvents="none"`) plus an absolutely-positioned "Otworz mape" button that launches the full-screen modal. The preview and the modal use identical HTML/JS for the map, differing only in that the preview disables all Leaflet controls and the modal enables them.
+Renders a non-interactive preview of the campus map (200 px tall WebView with `pointerEvents="none"`) plus an absolutely-positioned "Otworz mape" button that launches the full-screen modal. The preview and the modal use identical HTML/JS for the map, differing only in that the preview disables all MapLibre controls and the modal enables them.
 
 ### `ThemedText` (type system)
 See [03-frontend.md - Typography system](./03-frontend.md) for the full type table.
