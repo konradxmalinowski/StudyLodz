@@ -27,7 +27,7 @@
     <nav aria-label="Main">
       <a href="#universities">Universities</a>
       <a href="#screens">Screens</a>
-      <a href="#run">Run it</a>
+      <a href="#install">Install</a>
       <a href="../" hreflang="pl" lang="pl">Polski</a>
     </nav>
   </div></header>
@@ -39,7 +39,7 @@
         <p>StudiujWŁodzi (“Study in Łódź”) is a phone app for people who are choosing a university in Łódź or have just moved there. It has a cost calculator, a university guide, a campus map, scholarships and discounts. The app is in Polish.</p>
         <p>I built it in November 2025 at a University of Łódź hackathon about studying in the city. It was one of three finalists out of 13 teams.</p>
         <p class="actions">
-          <a class="button" href="#run">Run it yourself</a>
+          <a class="button" href="https://github.com/konradxmalinowski/StudyLodz/releases/latest/download/StudiujWLodzi.apk">Download for Android</a>
           <a href="https://github.com/konradxmalinowski/StudyLodz">Code on GitHub</a>
         </p>
       </div>
@@ -144,10 +144,12 @@
       </ul>
     </section>
 
-    <section id="run" class="split run" aria-labelledby="run-title">
+    <section id="install" class="split run" aria-labelledby="install-title">
       <div>
-        <h2 id="run-title">Run it yourself</h2>
-        <p>There is no package to download, so the app runs from its code. A browser is the quickest way. You need Node.js 20 or newer.</p>
+        <h2 id="install-title">Install</h2>
+        <p>Download the <a href="https://github.com/konradxmalinowski/StudyLodz/releases/latest/download/StudiujWLodzi.apk">APK file</a> to a phone with Android 7.0 or newer and open it. The phone asks for permission to install from outside Google Play. The checksum and the list of changes are on the <a href="https://github.com/konradxmalinowski/StudyLodz/releases/latest">release page</a>.</p>
+        <h3>Run from the code</h3>
+        <p>A browser is the quickest way. You need Node.js 20 or newer.</p>
         <div class="command">
           <pre translate="no"><code id="command">git clone https://github.com/konradxmalinowski/StudyLodz.git
 cd StudyLodz
@@ -155,7 +157,7 @@ npm install
 npm run web</code></pre>
           <button type="button" data-copy="command" data-done="Copied" data-failed="Selected, press Ctrl+C" aria-live="polite" hidden>Copy the commands</button>
         </div>
-        <p>The campus map only works on a phone or in an emulator. Plain Expo Go is not enough, you need a development build. The steps are <a href="https://github.com/konradxmalinowski/StudyLodz/blob/main/docs/BUILD.md">in the build guide</a>.</p>
+        <p>To build your own APK, follow the steps <a href="https://github.com/konradxmalinowski/StudyLodz/blob/main/docs/BUILD.md">in the build guide</a>.</p>
       </div>
       <div>
         <h3>What works offline</h3>
