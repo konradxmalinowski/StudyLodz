@@ -8,7 +8,6 @@ Thank you for your interest in contributing. Please follow the guidelines below 
 
 - [Node.js](https://nodejs.org/) LTS (v20 or later)
 - [npm](https://www.npmjs.com/) (bundled with Node.js)
-- Expo CLI: `npm install -g expo-cli` (optional — `npx expo` works without a global install)
 
 ---
 
@@ -72,9 +71,9 @@ Follow the existing `University` type exactly. Do not change the type shape with
 
 Follow the existing `DiscountPartner` type. Category names in `DISCOUNT_PARTNERS` must exactly match entries in `DISCOUNT_CATEGORIES` — the filter in `discounts.tsx` does a strict string comparison.
 
-### Campus map pins — `components/study-map.tsx`
+### Campus map pins: `constants/campuses.ts`
 
-Coordinates are hardcoded Leaflet marker positions. To add or correct a pin, find the exact GPS coordinates on [openstreetmap.org](https://www.openstreetmap.org) and update both `study-map.tsx` (preview) and the `CAMPUSES_MAP_HTML` constant in `app/modal.tsx` (interactive modal).
+Take the coordinates from [openstreetmap.org](https://www.openstreetmap.org). The preview and the full-screen map read the same list, and a test checks that every university has a pin inside Łódź.
 
 ---
 

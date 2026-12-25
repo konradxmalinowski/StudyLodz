@@ -21,7 +21,7 @@ const TIDBITS = [
     icon: 'figure.walk',
     title: 'Ulica Piotrkowska',
     description:
-      'Najdłuższy deptak w Europie z dziesiątkami kawiarni, restauracji i zjawiskowymi muralami.',
+      'Jeden z najdłuższych deptaków w Europie z dziesiątkami kawiarni, restauracji i zjawiskowymi muralami.',
   },
   {
     icon: 'bolt.fill',

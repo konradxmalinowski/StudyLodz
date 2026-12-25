@@ -1,6 +1,23 @@
 # Deployment
 
-All builds and store submission are handled via **EAS Build** (Expo Application Services). Local Xcode and Android Studio are not required for production builds.
+## Android APK on GitHub Releases
+
+1. Raise `version` and `android.versionCode` in `app.json` and `version` in `package.json`, then add an entry to `docs/CHANGELOG.md`.
+2. Merge to `main` and push a tag, for example `git tag v1.1.0 && git push origin v1.1.0`.
+3. The `Android` workflow builds the APK and opens every screen on an emulator.
+4. Download the `apk-unsigned-for-release` artifact. It carries only the public debug key, so sign it with the release key:
+   ```sh
+   apksigner sign --ks <release.jks> --out StudiujWLodzi-1.1.0.apk app-release.apk
+   apksigner verify --print-certs StudiujWLodzi-1.1.0.apk
+   ```
+5. Attach the signed APK and its SHA-256 to the GitHub release.
+
+The release key never goes to the repository or to CI. Android refuses updates signed with another key, so a lost key
+means users have to reinstall the app.
+
+## Stores
+
+Store builds and submission are handled via **EAS Build** (Expo Application Services). Local Xcode and Android Studio are not required for production builds.
 
 For detailed step-by-step instructions including Apple ID setup, App Store Connect configuration, and Google Play Console setup, see the comprehensive guide in [`docs/BUILD.md`](./BUILD.md).
 

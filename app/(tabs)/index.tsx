@@ -2,7 +2,6 @@ import { Image, Pressable, StyleSheet, View } from 'react-native';
 import Animated, { Easing, interpolate, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 
 import { AnimatedCard } from '@/components/animated-card';
-import { HelloWave } from '@/components/hello-wave';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
@@ -75,7 +74,6 @@ export default function HomeScreen() {
               <View style={{ flex: 1 }}>
                 <AnimatedThemedText type="title" style={titleAnimatedStyle}>Witaj w Łodzi Akademickiej</AnimatedThemedText>
               </View>
-              <HelloWave />
             </View>
           </ThemedView>
         </AnimatedCard>
