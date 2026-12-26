@@ -152,7 +152,7 @@ export default function CostsScreen() {
                 <ThemedView key={category.key} style={[styles.categoryContainer, isTablet && styles.categoryContainerTablet, { borderLeftColor: category.color }]} lightColor="#f9f9f9" darkColor="#1c1c1e">
                   <View style={styles.categoryHeader}>
                     <View style={styles.categoryTitle}>
-                      <MaterialCommunityIcons name={category.icon as any} size={24} color={category.color} />
+                      <MaterialCommunityIcons name={category.icon as any} size={24} color={category.color} accessible={false} importantForAccessibility="no" />
                       <ThemedText type="subtitle">{category.name}</ThemedText>
                     </View>
                     <ThemedText type="defaultSemiBold" style={{ color: category.color }}>{costs[category.key]} PLN</ThemedText>

@@ -6,7 +6,10 @@ appId: com.konradxmalinowski.StudiujWLodzi
     timeout: 120000
 - takeScreenshot: home
 # Buttons inside cards have to be separate elements, or VoiceOver cannot reach them.
-- tapOn: "Otwórz przewodnik.*"
+- assertNotVisible: "bookmark"
+# The tab bar covers part of the button until the screen is scrolled.
+- scroll
+- tapOn: "Otwórz przewodnik"
 - assertVisible: "Uczelnie w Łodzi"
 - tapOn: ".*tab, 1 of 6"
 - tapOn: ".*tab, 2 of 6"

@@ -16,6 +16,7 @@ export function IconSymbol({
 }) {
   return (
     <SymbolView
+      accessibilityElementsHidden
       weight={weight}
       tintColor={color}
       resizeMode="scaleAspectFit"
