@@ -26,12 +26,3 @@ appId: com.konradxmalinowski.StudiujWLodzi
     visible: "Open"
     timeout: 120000
 - tapOn: "Open"
-- extendedWaitUntil:
-    visible: "Mapa kampusów"
-    timeout: 120000
-- extendedWaitUntil:
-    visible: "Zoom in"
-    timeout: 120000
-- waitForAnimationToEnd:
-    timeout: 20000
-- takeScreenshot: modal

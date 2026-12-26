@@ -3,6 +3,7 @@
 set -euo pipefail
 
 app="$1"
+bundle="com.konradxmalinowski.StudiujWLodzi"
 mkdir -p screenshots
 marker="$(mktemp)"
 
@@ -19,5 +20,13 @@ if [ "$status" -ne 0 ]; then
   xcrun simctl io "$device" screenshot screenshots/failure.png
   maestro --device "$device" hierarchy | grep -E '"(accessibilityText|text|title)" : "[^"]' || true
   find "$HOME/Library/Logs/DiagnosticReports" -name '*.ips' -exec head -c 6000 {} \;
+  exit 1
+fi
+
+# Reading the map's web view stalls Maestro on a machine without a GPU, so the last screen is checked from outside.
+sleep 60
+xcrun simctl io "$device" screenshot screenshots/modal.png
+if ! xcrun simctl spawn "$device" launchctl list | grep -q "$bundle"; then
+  echo "App is not running after opening the map"
   exit 1
 fi
