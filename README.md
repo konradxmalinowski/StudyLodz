@@ -7,10 +7,13 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
 </p>
 
-A phone app for people who study in Łódź, Poland, or are about to. Universities, the city, scholarships, student
+An Android and iOS app for people who study in Łódź, Poland, or are about to. Universities, the city, scholarships, student
 discounts and a cost of living calculator, all in Polish and all available offline. Only the campus map needs internet.
 
-**[Download the APK](https://github.com/konradxmalinowski/StudyLodz/releases/latest)** (Android 7.0+) · **[Website](https://konradxmalinowski.github.io/StudyLodz/en/)**
+**[Android: APK](https://github.com/konradxmalinowski/StudyLodz/releases/latest/download/StudiujWLodzi.apk)** (7.0+) · **[iOS: unsigned IPA](https://github.com/konradxmalinowski/StudyLodz/releases/latest/download/StudiujWLodzi-unsigned.ipa)** (15.1+) · **[Website](https://konradxmalinowski.github.io/StudyLodz/en/)**
+
+The app is not in the App Store. The IPA has to be signed with your own Apple ID before an iPhone accepts it, for
+example with Sideloadly or AltStore.
 
 | City | Universities | Costs | Discounts |
 |---|---|---|---|
@@ -65,8 +68,8 @@ website/      static landing page, deployed to GitHub Pages
 docs/         architecture, screens, data sources, builds
 ```
 
-Every pull request that touches the app builds an APK and opens each screen on an Android 14 emulator
-([android.yml](.github/workflows/android.yml)). Releases are described in [docs/09-deployment.md](docs/09-deployment.md).
+Every pull request that touches the app builds it for both systems and opens each screen on an Android 14 emulator
+([android.yml](.github/workflows/android.yml)) and an iPhone 16 simulator ([ios.yml](.github/workflows/ios.yml)). Releases are described in [docs/09-deployment.md](docs/09-deployment.md).
 
 ## Contributing
 

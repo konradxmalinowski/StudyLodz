@@ -47,3 +47,8 @@ app-example
 Projekt aplikacji.mp4
 ~$Zalety-Studiowania-w-Lodzi.pptx
 .claude
+
+# local iOS build output
+/build-ios
+/Payload
+*.ipa

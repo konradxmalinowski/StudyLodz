@@ -1,0 +1,83 @@
+name: iOS
+
+on:
+  push:
+    tags: ['v*']
+  pull_request:
+    paths:
+      - 'app/**'
+      - 'assets/**'
+      - 'components/**'
+      - 'constants/**'
+      - 'hooks/**'
+      - 'app.json'
+      - 'package-lock.json'
+      - '.github/workflows/ios.yml'
+      - '.github/scripts/**'
+      - '.maestro/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx expo prebuild --platform ios --no-install
+      - run: pod install
+        working-directory: ios
+      - name: Build for the simulator
+        run: bash .github/scripts/build-ios.sh simulator
+      - name: Pack the simulator app
+        run: ditto -c -k --keepParent build-ios/simulator/Build/Products/Release-iphonesimulator/*.app StudiujWLodzi-simulator.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: simulator-app
+          path: StudiujWLodzi-simulator.zip
+          if-no-files-found: error
+      - name: Build the unsigned IPA
+        run: bash .github/scripts/build-ios.sh device
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ipa-unsigned
+          path: StudiujWLodzi-unsigned.ipa
+          if-no-files-found: error
+
+  smoke-test:
+    needs: build
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v4
+        with:
+          name: simulator-app
+      - run: ditto -x -k StudiujWLodzi-simulator.zip simulator-app
+      - name: Install Maestro
+        run: |
+          curl -fsSL https://get.maestro.mobile.dev | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+        env:
+          MAESTRO_VERSION: '2.14.0'
+      - name: Open every screen on a simulator
+        run: bash .github/scripts/smoke-test-ios.sh simulator-app/*.app
+        env:
+          MAESTRO_CLI_NO_ANALYTICS: '1'
+          MAESTRO_DRIVER_STARTUP_TIMEOUT: '600000'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-screenshots
+          path: screenshots

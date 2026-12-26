@@ -1,0 +1,28 @@
+appId: com.konradxmalinowski.StudiujWLodzi
+---
+- launchApp
+- extendedWaitUntil:
+    visible: ".*tab, 1 of 6"
+    timeout: 120000
+- takeScreenshot: home
+- tapOn: ".*tab, 2 of 6"
+- assertVisible: ".*Uczelnie w Łodzi.*"
+- takeScreenshot: study
+- tapOn: ".*tab, 4 of 6"
+- assertVisible: ".*Stypendia i życie studenckie.*"
+- takeScreenshot: scholarship
+- tapOn: ".*tab, 5 of 6"
+- assertVisible: ".*Kalkulator kosztów życia.*"
+- takeScreenshot: costs
+- tapOn: ".*tab, 6 of 6"
+- assertVisible: ".*Zniżki studenckie w Łodzi.*"
+- takeScreenshot: discounts
+- tapOn: ".*tab, 3 of 6"
+- waitForAnimationToEnd
+- takeScreenshot: lodz
+- openLink: "studiujwlodzi:///modal?map=campuses"
+# iOS asks before it opens a custom scheme.
+- extendedWaitUntil:
+    visible: "Open"
+    timeout: 120000
+- tapOn: "Open"
