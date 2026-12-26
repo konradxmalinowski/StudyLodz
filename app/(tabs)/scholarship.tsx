@@ -78,7 +78,7 @@ export default function ScholarshipScreen() {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1 }}>
+    <SafeAreaView style={{ flex: 1 }} edges={['left', 'right']}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <ContentContainer>
           <AnimatedCard delay={0}>
@@ -98,6 +98,8 @@ export default function ScholarshipScreen() {
                   <Pressable
                     key={item.title}
                     onPress={() => item.url && openLink(item.url)}
+                    accessibilityRole={item.url ? 'link' : undefined}
+                    accessibilityLabel={[item.title, item.description, item.amount].filter(Boolean).join('. ')}
                     style={({ pressed }) => [isTablet && styles.gridItemTablet, pressed && { opacity: 0.75 }]}
                   >
                     <ThemedView style={styles.card} lightColor="#f9f9f9" darkColor="#1c1c1e">
@@ -125,7 +127,7 @@ export default function ScholarshipScreen() {
               <View style={styles.grid}>
                 {STUDENT_LIFE.map((item) => (
                   <ThemedView key={item.title} style={styles.card} lightColor="#f9f9f9" darkColor="#1c1c1e">
-                    <MaterialCommunityIcons name={item.icon as any} size={26} color={tintColor} />
+                    <MaterialCommunityIcons name={item.icon as any} size={26} color={tintColor} accessible={false} importantForAccessibility="no" />
                     <View style={styles.cardContent}>
                       <ThemedText type="defaultSemiBold">{item.title}</ThemedText>
                       <ThemedText style={styles.cardDescription}>{item.description}</ThemedText>

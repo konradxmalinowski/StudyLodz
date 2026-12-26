@@ -87,7 +87,7 @@ export default function HomeScreen() {
                 </View>
                 <ThemedText type="subtitle" style={{ fontSize: 20 }}>{section.title}</ThemedText>
                 <ThemedText style={styles.cardText}>{section.description}</ThemedText>
-                <Pressable onPress={() => handlePress(section.link)} style={styles.link}>
+                <Pressable onPress={() => handlePress(section.link)} accessibilityRole="button" accessibilityLabel={section.buttonText} style={styles.link}>
                   <View style={[styles.cta, { backgroundColor: section.accentColor }]}>
                     <ThemedText style={styles.ctaText}>{section.buttonText}</ThemedText>
                     <MaterialCommunityIcons name="arrow-right" size={18} color="#fff" />

@@ -5,8 +5,15 @@ appId: com.konradxmalinowski.StudiujWLodzi
     visible: ".*tab, 1 of 6"
     timeout: 120000
 - takeScreenshot: home
+# Buttons inside cards have to be separate elements, or VoiceOver cannot reach them.
+- assertNotVisible: "bookmark"
+# The tab bar covers part of the button until the screen is scrolled.
+- scroll
+- tapOn: "Otwórz przewodnik"
+- assertVisible: "Uczelnie w Łodzi"
+- tapOn: ".*tab, 1 of 6"
 - tapOn: ".*tab, 2 of 6"
-- assertVisible: ".*Uczelnie w Łodzi.*"
+- assertVisible: "Uczelnie w Łodzi"
 - takeScreenshot: study
 - tapOn: ".*tab, 4 of 6"
 - assertVisible: ".*Stypendia i życie studenckie.*"
@@ -14,15 +21,18 @@ appId: com.konradxmalinowski.StudiujWLodzi
 - tapOn: ".*tab, 5 of 6"
 - assertVisible: ".*Kalkulator kosztów życia.*"
 - takeScreenshot: costs
+- scrollUntilVisible:
+    element: "Zakwaterowanie"
+- scrollUntilVisible:
+    element: "Przywróć domyślne kwoty"
+- takeScreenshot: costs-end
 - tapOn: ".*tab, 6 of 6"
 - assertVisible: ".*Zniżki studenckie w Łodzi.*"
 - takeScreenshot: discounts
 - tapOn: ".*tab, 3 of 6"
 - waitForAnimationToEnd
 - takeScreenshot: lodz
-- openLink: "studiujwlodzi:///modal?map=campuses"
-# iOS asks before it opens a custom scheme.
-- extendedWaitUntil:
-    visible: "Open"
-    timeout: 120000
-- tapOn: "Open"
+- scrollUntilVisible:
+    element: "Otwórz interaktywną mapę kampusów"
+    timeout: 60000
+- tapOn: "Otwórz interaktywną mapę kampusów"

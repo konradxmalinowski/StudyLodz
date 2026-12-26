@@ -18,6 +18,6 @@ body:
     id: device
     attributes:
       label: Device, system and app version
-      placeholder: Pixel 7, Android 14, 1.1.0
+      placeholder: Pixel 7, Android 14, 1.1.1
     validations:
       required: true

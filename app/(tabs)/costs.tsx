@@ -9,7 +9,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import Slider from '@react-native-community/slider';
 import * as Haptics from 'expo-haptics';
 import React, { useEffect, useState } from 'react';
-import { LayoutAnimation, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { AccessibilityActionEvent, LayoutAnimation, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PieChart } from 'react-native-chart-kit';
 
@@ -93,13 +93,19 @@ export default function CostsScreen() {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
   };
 
+  const handleSliderAction = (category: (typeof CATEGORIES)[number], event: AccessibilityActionEvent) => {
+    const change = event.nativeEvent.actionName === 'increment' ? category.step : -category.step;
+    const value = Math.min(category.max, Math.max(category.min, costs[category.key] + change));
+    handleValueChange(category.key, value);
+  };
+
   const resetCosts = () => {
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     setCosts(initialCosts);
   }
 
   return (
-    <SafeAreaView style={{ flex: 1 }}>
+    <SafeAreaView style={{ flex: 1 }} edges={['left', 'right']}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <ContentContainer>
           <AnimatedCard delay={0}>
@@ -146,23 +152,34 @@ export default function CostsScreen() {
                 <ThemedView key={category.key} style={[styles.categoryContainer, isTablet && styles.categoryContainerTablet, { borderLeftColor: category.color }]} lightColor="#f9f9f9" darkColor="#1c1c1e">
                   <View style={styles.categoryHeader}>
                     <View style={styles.categoryTitle}>
-                      <MaterialCommunityIcons name={category.icon as any} size={24} color={category.color} />
+                      <MaterialCommunityIcons name={category.icon as any} size={24} color={category.color} accessible={false} importantForAccessibility="no" />
                       <ThemedText type="subtitle">{category.name}</ThemedText>
                     </View>
                     <ThemedText type="defaultSemiBold" style={{ color: category.color }}>{costs[category.key]} PLN</ThemedText>
                   </View>
                   <ThemedText style={styles.categoryDescription}>{category.description}</ThemedText>
-                  <Slider
-                    style={styles.slider}
-                    minimumValue={category.min}
-                    maximumValue={category.max}
-                    step={category.step}
-                    value={costs[category.key]}
-                    onValueChange={(value) => handleValueChange(category.key, value)}
-                    minimumTrackTintColor={category.color}
-                    maximumTrackTintColor={colorScheme === 'dark' ? '#444' : '#ccc'}
-                    thumbTintColor={category.color}
-                  />
+                  {/* The slider library does not forward VoiceOver swipes, so the wrapper handles them. */}
+                  <View
+                    accessible
+                    accessibilityRole="adjustable"
+                    accessibilityLabel={category.name}
+                    accessibilityValue={{ text: `${costs[category.key]} PLN` }}
+                    accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
+                    onAccessibilityAction={(event) => handleSliderAction(category, event)}
+                  >
+                    <Slider
+                      importantForAccessibility="no"
+                      style={styles.slider}
+                      minimumValue={category.min}
+                      maximumValue={category.max}
+                      step={category.step}
+                      value={costs[category.key]}
+                      onValueChange={(value) => handleValueChange(category.key, value)}
+                      minimumTrackTintColor={category.color}
+                      maximumTrackTintColor={colorScheme === 'dark' ? '#444' : '#ccc'}
+                      thumbTintColor={category.color}
+                    />
+                  </View>
                 </ThemedView>
               ))}
             </View>
@@ -172,7 +189,7 @@ export default function CostsScreen() {
             <ThemedView style={[styles.totalContainer, { borderLeftColor: tintColor }]} lightColor="#f0f0f5" darkColor="#1c1c1e">
               <View style={styles.totalHeader}>
                 <ThemedText style={styles.totalLabel}>Całkowity koszt miesięczny:</ThemedText>
-                <Pressable onPress={resetCosts}>
+                <Pressable onPress={resetCosts} accessibilityRole="button" accessibilityLabel="Przywróć domyślne kwoty">
                   <MaterialCommunityIcons name="restore" size={24} color={iconColor} />
                 </Pressable>
               </View>
@@ -270,6 +287,7 @@ const styles = StyleSheet.create({
   },
   totalValue: {
     fontSize: 28,
+    lineHeight: 34,
     fontWeight: 'bold',
     marginTop: 8,
   },

@@ -2,7 +2,7 @@
   "expo": {
     "name": "StudiujWŁodzi",
     "slug": "StudiujWLodzi",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "studiujwlodzi",
@@ -25,7 +25,7 @@
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
       "package": "com.konradxmalinowski.StudiujWLodzi",
-      "versionCode": 10100,
+      "versionCode": 10101,
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.READ_EXTERNAL_STORAGE",

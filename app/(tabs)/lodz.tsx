@@ -140,7 +140,7 @@ export default function LodzScreen() {
   }, [imageOpacity]);
 
   return (
-    <SafeAreaView style={{ flex: 1 }}>
+    <SafeAreaView style={{ flex: 1 }} edges={['left', 'right']}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={[styles.gallery, { paddingHorizontal: padding }]}>
           {(['lodz1.jpg', 'lodz2.jpg', 'lodz3.png', 'lodz4.png', 'lodz5.png'] as const).map((name, index) => (

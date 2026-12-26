@@ -18,7 +18,11 @@ export function StudyMap() {
 
   return (
     <View style={styles.container}>
-      <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+      <View
+        pointerEvents="none"
+        style={StyleSheet.absoluteFill}
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants">
         <HtmlView html={PREVIEW_HTML} title="Mapa kampusów w Łodzi" scrollEnabled={false} />
       </View>
       <Pressable
