@@ -36,10 +36,11 @@
     <section class="hero">
       <div>
         <h1>Ile kosztuje miesiąc studiów w Łodzi?</h1>
-        <p>StudiujWŁodzi to aplikacja na telefon dla osób, które wybierają studia w Łodzi albo właśnie się tu przeprowadzają. Ma kalkulator kosztów, przewodnik po uczelniach, mapę kampusów, stypendia i zniżki.</p>
+        <p>StudiujWŁodzi to aplikacja na Androida i iPhone'a dla osób, które wybierają studia w Łodzi albo właśnie się tu przeprowadzają. Ma kalkulator kosztów, przewodnik po uczelniach, mapę kampusów, stypendia i zniżki.</p>
         <p>Zrobiłem ją w listopadzie 2025 na hackathonie „APPetyt na studiowanie w Łodzi” na Uniwersytecie Łódzkim. Weszła do finałowej trójki spośród 13 zespołów.</p>
         <p class="actions">
           <a class="button" href="https://github.com/konradxmalinowski/StudyLodz/releases/latest/download/StudiujWLodzi.apk">Pobierz na Androida</a>
+          <a href="#iphone">Instalacja na iPhonie</a>
           <a href="https://github.com/konradxmalinowski/StudyLodz">Kod na GitHubie</a>
         </p>
       </div>
@@ -147,7 +148,10 @@
     <section id="instalacja" class="split run" aria-labelledby="instalacja-title">
       <div>
         <h2 id="instalacja-title">Instalacja</h2>
+        <h3>Android</h3>
         <p>Pobierz <a href="https://github.com/konradxmalinowski/StudyLodz/releases/latest/download/StudiujWLodzi.apk">plik APK</a> na telefon z Androidem 7.0 lub nowszym i otwórz go. Telefon zapyta o zgodę na instalację spoza sklepu Google Play. Sumę kontrolną i listę zmian ma <a href="https://github.com/konradxmalinowski/StudyLodz/releases/latest">strona wydania</a>.</p>
+        <h3 id="iphone">iPhone</h3>
+        <p>Aplikacji nie ma w App Store, a iPhone przyjmuje tylko podpisane aplikacje. Pobierz <a href="https://github.com/konradxmalinowski/StudyLodz/releases/latest/download/StudiujWLodzi-unsigned.ipa">niepodpisany plik IPA</a> i zainstaluj go z komputera programem Sideloadly albo AltStore, który podpisze go Twoim Apple ID. Potrzebny jest iOS 15.1 lub nowszy. Z darmowym Apple ID podpis wygasa po 7 dniach i trzeba go odnowić.</p>
         <h3>Uruchomienie z kodu</h3>
         <p>Najszybciej w przeglądarce. Potrzebny jest Node.js 20 lub nowszy.</p>
         <div class="command">
@@ -157,7 +161,7 @@ npm install
 npm run web</code></pre>
           <button type="button" data-copy="command" data-done="Skopiowane" data-failed="Zaznaczone, naciśnij Ctrl+C" aria-live="polite" hidden>Kopiuj polecenia</button>
         </div>
-        <p>Własny plik APK zbudujesz według kroków <a href="https://github.com/konradxmalinowski/StudyLodz/blob/main/docs/BUILD.md">w instrukcji budowania</a>.</p>
+        <p>Własną wersję na Androida lub iOS zbudujesz według kroków <a href="https://github.com/konradxmalinowski/StudyLodz/blob/main/docs/BUILD.md">w instrukcji budowania</a>.</p>
       </div>
       <div>
         <h3>Co działa bez internetu</h3>

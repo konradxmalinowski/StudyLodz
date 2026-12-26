@@ -15,6 +15,15 @@
 The release key never goes to the repository or to CI. Android refuses updates signed with another key, so a lost key
 means users have to reinstall the app.
 
+## iOS IPA on GitHub Releases
+
+The same tag starts the `iOS` workflow. It opens every screen on an iPhone 16 simulator
+(`.maestro/ios-screens.yaml`) and builds
+`StudiujWLodzi-unsigned.ipa`. Download the `ipa-unsigned` artifact and attach the file and its SHA-256 to the release.
+
+The IPA has no signature. Users sign it with their own Apple ID (Sideloadly, AltStore). TestFlight and the App Store
+need a paid Apple Developer account and the EAS build described below.
+
 ## Stores
 
 Store builds and submission are handled via **EAS Build** (Expo Application Services). Local Xcode and Android Studio are not required for production builds.
