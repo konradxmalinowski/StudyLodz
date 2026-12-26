@@ -3,12 +3,12 @@
 ## Android APK on GitHub Releases
 
 1. Raise `version` and `android.versionCode` in `app.json` and `version` in `package.json`, then add an entry to `docs/CHANGELOG.md`.
-2. Merge to `main` and push a tag, for example `git tag v1.1.0 && git push origin v1.1.0`.
+2. Merge to `main` and push a tag, for example `git tag v1.1.1 && git push origin v1.1.1`.
 3. The `Android` workflow builds the APK and opens every screen on an emulator.
 4. Download the `apk-unsigned-for-release` artifact. It carries only the public debug key, so sign it with the release key:
    ```sh
-   apksigner sign --ks <release.jks> --out StudiujWLodzi-1.1.0.apk app-release.apk
-   apksigner verify --print-certs StudiujWLodzi-1.1.0.apk
+   apksigner sign --ks <release.jks> --out StudiujWLodzi-1.1.1.apk app-release.apk
+   apksigner verify --print-certs StudiujWLodzi-1.1.1.apk
    ```
 5. Attach the signed APK and its SHA-256 to the GitHub release.
 

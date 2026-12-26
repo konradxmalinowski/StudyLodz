@@ -81,7 +81,7 @@ The modal title defaults to "Kierunki Studiow" (shown in the navigation header).
 ## Key Reusable Components
 
 ### `AnimatedCard`
-Wraps any content in a fade-in (opacity 0 → 1) + slide-up (translateY 20 → 0) entrance animation. The `delay` prop (ms) staggers multiple cards on the same screen. When `onPress` is provided, adds a press-scale animation (0.98 on press in, 1 on press out). The `style` prop is applied to the outer `Pressable`, not the animated view, this is important for `flex: 1` participation in flex containers.
+Wraps any content in a fade-in (opacity 0 → 1) + slide-up (translateY 20 → 0) entrance animation. The `delay` prop (ms) staggers multiple cards on the same screen. The card is a plain `View`: a pressable one would hide the buttons inside it from VoiceOver. The `style` prop is applied to the outer `View`, not the animated view, this is important for `flex: 1` participation in flex containers.
 
 ### `ContentContainer`
 A layout wrapper that constrains content width to 900 px on tablets and centers it with `alignSelf: 'center'`. All tab screens (except Home) use this as their top-level container. The horizontal padding (24 px phone / 48 px tablet) is applied here, do not apply it again to child cards.

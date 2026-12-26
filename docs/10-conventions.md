@@ -62,7 +62,7 @@ export default function ScreenNameScreen() {
 
   // 4. render
   return (
-    <SafeAreaView style={{ flex: 1 }}>
+    <SafeAreaView style={{ flex: 1 }} edges={['left', 'right']}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <ContentContainer>
           <AnimatedCard delay={0}> ... </AnimatedCard>

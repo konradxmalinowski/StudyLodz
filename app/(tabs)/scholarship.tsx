@@ -78,7 +78,7 @@ export default function ScholarshipScreen() {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1 }}>
+    <SafeAreaView style={{ flex: 1 }} edges={['left', 'right']}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <ContentContainer>
           <AnimatedCard delay={0}>
@@ -98,6 +98,7 @@ export default function ScholarshipScreen() {
                   <Pressable
                     key={item.title}
                     onPress={() => item.url && openLink(item.url)}
+                    accessibilityRole={item.url ? 'link' : undefined}
                     style={({ pressed }) => [isTablet && styles.gridItemTablet, pressed && { opacity: 0.75 }]}
                   >
                     <ThemedView style={styles.card} lightColor="#f9f9f9" darkColor="#1c1c1e">

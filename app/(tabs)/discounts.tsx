@@ -34,7 +34,7 @@ export default function DiscountsScreen() {
     : DISCOUNT_PARTNERS;
 
   return (
-    <SafeAreaView style={{ flex: 1 }}>
+    <SafeAreaView style={{ flex: 1 }} edges={['left', 'right']}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <ContentContainer>
         <AnimatedCard>

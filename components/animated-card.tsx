@@ -1,10 +1,9 @@
 import React, { useEffect } from 'react';
-import { Pressable, StyleSheet, type ViewStyle } from 'react-native';
+import { StyleSheet, View, type ViewStyle } from 'react-native';
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
   withDelay,
-  withSpring,
   withTiming,
 } from 'react-native-reanimated';
 
@@ -16,16 +15,13 @@ export function AnimatedCard({
   children,
   delay = 0,
   style,
-  onPress,
 }: {
   children: React.ReactNode;
   delay?: number;
   style?: ViewStyle;
-  onPress?: () => void;
 }) {
   const opacity = useSharedValue(0);
   const translateY = useSharedValue(20);
-  const scale = useSharedValue(1);
 
   useEffect(() => {
     opacity.value = withDelay(delay, withTiming(1, { duration: 400 }));
@@ -35,21 +31,16 @@ export function AnimatedCard({
   const animatedStyle = useAnimatedStyle(() => {
     return {
       opacity: opacity.value,
-      transform: [{ translateY: translateY.value }, { scale: scale.value }],
+      transform: [{ translateY: translateY.value }],
     };
   });
 
   return (
-    <Pressable
-      onPress={onPress}
-      onPressIn={onPress ? () => { scale.value = withSpring(0.98); } : undefined}
-      onPressOut={onPress ? () => { scale.value = withSpring(1); } : undefined}
-      style={style}
-    >
+    <View style={style}>
       <AnimatedThemedView style={[styles.animatedCardContainer, animatedStyle]}>
         {children}
       </AnimatedThemedView>
-    </Pressable>
+    </View>
   );
 }
 

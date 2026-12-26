@@ -138,7 +138,6 @@ All animations use React Native Reanimated 4 with the Worklet API:
 | Fade + slide-up entrance | `AnimatedCard` | `useSharedValue`, `withDelay`, `withTiming` |
 | Tab icon scale bounce | `(tabs)/_layout.tsx` `AnimatedIcon` | `useSharedValue`, `withSpring` |
 | Parallax header | `ParallaxScrollView` | `useScrollOffset`, `interpolate` |
-| Card press scale | `AnimatedCard` (when `onPress` present) | `withSpring` |
 | Collapsible chevron rotate | `Collapsible` | `withSpring`, `useAnimatedStyle` |
 | Image fade-in | `index.tsx`, `lodz.tsx` | `useSharedValue`, `withTiming` |
 | Title slide-up | `index.tsx` | `useSharedValue`, `withTiming`, `interpolate` |
