@@ -18,6 +18,8 @@ for screen in '' study lodz scholarship costs discounts 'modal?map=campuses'; do
   if ! adb shell pidof "$package" > /dev/null; then
     echo "App is not running after opening '$name'"
     adb logcat -d -s AndroidRuntime:E ReactNativeJS:E
+    adb logcat -d -b crash | tail -150
+    adb logcat -d | grep -iE "lowmemorykiller|am_kill|ActivityManager: (Kill|Process)|chromium" | tail -40
     exit 1
   fi
 done
