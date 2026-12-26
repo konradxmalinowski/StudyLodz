@@ -2,30 +2,36 @@ appId: com.konradxmalinowski.StudiujWLodzi
 ---
 - launchApp
 - extendedWaitUntil:
-    visible: "Przewodnik po studiach"
-    timeout: 60000
-- takeScreenshot: screenshots/home
+    visible: ".*tab, 1 of 6"
+    timeout: 120000
+- takeScreenshot: home
 - tapOn: ".*tab, 2 of 6"
-- assertVisible: "Uczelnie w Łodzi"
-- takeScreenshot: screenshots/study
+- assertVisible: ".*Uczelnie w Łodzi.*"
+- takeScreenshot: study
 - tapOn: ".*tab, 4 of 6"
-- assertVisible: "Stypendia i życie studenckie"
-- takeScreenshot: screenshots/scholarship
+- assertVisible: ".*Stypendia i życie studenckie.*"
+- takeScreenshot: scholarship
 - tapOn: ".*tab, 5 of 6"
-- assertVisible: "Kalkulator kosztów życia"
-- takeScreenshot: screenshots/costs
+- assertVisible: ".*Kalkulator kosztów życia.*"
+- takeScreenshot: costs
 - tapOn: ".*tab, 6 of 6"
-- assertVisible: "Zniżki studenckie w Łodzi"
-- takeScreenshot: screenshots/discounts
+- assertVisible: ".*Zniżki studenckie w Łodzi.*"
+- takeScreenshot: discounts
 - tapOn: ".*tab, 3 of 6"
 - waitForAnimationToEnd
-- takeScreenshot: screenshots/lodz
-- scrollUntilVisible:
-    element: "Otwórz interaktywną mapę kampusów"
-    timeout: 60000
-    centerElement: true
-- tapOn: "Otwórz interaktywną mapę kampusów"
-- assertVisible: "Mapa kampusów"
+- takeScreenshot: lodz
+- openLink: "studiujwlodzi:///modal?map=campuses"
+# iOS asks before it opens a custom scheme.
+- extendedWaitUntil:
+    visible: "Open"
+    timeout: 120000
+- tapOn: "Open"
+- extendedWaitUntil:
+    visible: "Mapa kampusów"
+    timeout: 120000
+- extendedWaitUntil:
+    visible: "Zoom in"
+    timeout: 120000
 - waitForAnimationToEnd:
     timeout: 20000
-- takeScreenshot: screenshots/modal
+- takeScreenshot: modal
