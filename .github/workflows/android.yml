@@ -45,7 +45,7 @@ jobs:
       - name: Build the release APK
         run: ./gradlew assembleRelease --no-daemon --build-cache -PreactNativeArchitectures=armeabi-v7a,arm64-v8a,x86_64
         working-directory: android
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: apk-unsigned-for-release
           path: android/app/build/outputs/apk/release/app-release.apk
@@ -75,7 +75,7 @@ jobs:
           profile: pixel_6
           disable-animations: false
           script: bash .github/scripts/smoke-test.sh app-release.apk
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: screenshots
