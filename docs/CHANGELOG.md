@@ -5,6 +5,7 @@
 ## 1.1.1 (2026-12-26)
 
 - iPhone: the empty strip under the header is gone from the guide, city, scholarship, costs and discounts screens
+- iPhone: the monthly total on the costs screen is no longer cut off at the top
 - VoiceOver reaches the buttons, links and map inside cards; each cost slider has a name, reads its amount in PLN and changes with a swipe up or down
 - The button that restores the default costs has a name for screen readers
 

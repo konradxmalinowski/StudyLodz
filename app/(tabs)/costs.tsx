@@ -287,6 +287,7 @@ const styles = StyleSheet.create({
   },
   totalValue: {
     fontSize: 28,
+    lineHeight: 34,
     fontWeight: 'bold',
     marginTop: 8,
   },
