@@ -42,14 +42,14 @@ jobs:
         run: bash .github/scripts/build-ios.sh simulator
       - name: Pack the simulator app
         run: ditto -c -k --keepParent build-ios/simulator/Build/Products/Release-iphonesimulator/*.app StudiujWLodzi-simulator.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: simulator-app
           path: StudiujWLodzi-simulator.zip
           if-no-files-found: error
       - name: Build the unsigned IPA
         run: bash .github/scripts/build-ios.sh device
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ipa-unsigned
           path: StudiujWLodzi-unsigned.ipa
@@ -76,7 +76,7 @@ jobs:
         env:
           MAESTRO_CLI_NO_ANALYTICS: '1'
           MAESTRO_DRIVER_STARTUP_TIMEOUT: '600000'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: ios-screenshots
